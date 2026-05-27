@@ -1,0 +1,11 @@
+backend/config/config.php
+logs/*.log
+uploads/profile-pictures/*
+uploads/request-images/*
+uploads/training-videos/*
+uploads/training-thumbnails/*
+!uploads/profile-pictures/.gitkeep
+!uploads/request-images/.gitkeep
+!uploads/training-videos/.gitkeep
+!uploads/training-thumbnails/.gitkeep
+

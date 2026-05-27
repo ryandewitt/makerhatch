@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="makerhatch connects nearby customers with independent makers, fabricators, and DIY service providers.">
+    <title>makerhatch | Local custom fabrication marketplace</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#discover" aria-label="makerhatch home">
+          <span class="brand-mark">m</span>
+          <span class="brand-word"><span class="brand-maker">maker</span><span class="brand-hatch">hatch</span></span>
+        </a>
+        <nav class="desktop-nav" aria-label="Primary navigation">
+          <a href="#discover">Discover</a>
+          <a href="#featured">Featured</a>
+          <a href="#customer-profile">Profile</a>
+          <a href="#jobs">Jobs</a>
+          <a href="#learn">Learn</a>
+        </nav>
+        <div class="top-actions">
+          <a class="top-link" href="#learn">Training</a>
+          <button class="ghost-btn login-btn" type="button" data-open-modal="customerLogin">Login</button>
+          <button class="ghost-btn" type="button" data-open-modal="makerSignup">List your Maker Shop</button>
+          <button class="primary-btn" type="button" data-open-modal="quoteRequest">Request Maker</button>
+        </div>
+      </header>
+
+      <main>
+        <section class="workspace" id="discover" aria-labelledby="discover-title">
+          <aside class="search-panel">
+            <div class="section-kicker">Nearby custom work</div>
+            <h1 id="discover-title">Hatch your trusted local maker near you.</h1>
+            <p class="lead">Browse independent makers, artists, designers, and crafters by specialty, availability, tools, reviews, and distance. <span class="brand-inline"><span>maker</span><span>hatch</span></span> introduces the lead, then customers and makers handle project payment directly.</p>
+
+            <form class="search-card" aria-label="Search nearby makers">
+              <label>
+                <span>Project type</span>
+                <select id="categorySelect">
+                  <option>3D printing</option>
+                  <option>CNC machining</option>
+                  <option>Laser engraving</option>
+                  <option>Woodworking</option>
+                  <option>Welding</option>
+                  <option>Electronics</option>
+                  <option>Fabric</option>
+                  <option>Apparel</option>
+                  <option>Design</option>
+                  <option>Sewing</option>
+                  <option>Resin printing</option>
+                </select>
+              </label>
+              <label>
+                <span>Near</span>
+                <input id="locationInput" type="text" value="Brooklyn, NY" aria-label="Location">
+              </label>
+              <button class="primary-btn full" type="button" data-action="refreshMakers">Search makers</button>
+            </form>
+
+            <div class="filter-group" aria-label="Specialty filters">
+              <button class="chip active" type="button" data-filter="All">All</button>
+              <button class="chip" type="button" data-filter="3D printing">3D printing</button>
+              <button class="chip" type="button" data-filter="CNC">CNC</button>
+              <button class="chip" type="button" data-filter="Laser">Laser</button>
+              <button class="chip" type="button" data-filter="Wood">Wood</button>
+              <button class="chip" type="button" data-filter="Metal">Metal</button>
+            </div>
+
+            <div class="liability-note">
+              Makers are independent businesses. <span class="brand-inline"><span>maker</span><span>hatch</span></span> does not employ makers, hold escrow, process fabrication payments, guarantee workmanship, or resolve off-platform payment disputes.
+            </div>
+          </aside>
+
+          <section class="map-stage" aria-label="Map based maker discovery">
+            <div class="map-toolbar">
+              <div>
+                <span class="muted">Showing</span>
+                <strong id="resultCount">6 makers within 12 miles</strong>
+              </div>
+              <div class="segmented" role="tablist" aria-label="View mode">
+                <button class="active" type="button" data-view="map">Map</button>
+                <button type="button" data-view="list">List</button>
+              </div>
+            </div>
+            <div class="map-canvas">
+              <div class="map-water w1"></div>
+              <div class="map-water w2"></div>
+              <div class="park park-1"></div>
+              <div class="park park-2"></div>
+              <div class="road r1"></div>
+              <div class="road r2"></div>
+              <div class="road r3"></div>
+              <div class="road r4"></div>
+              <div class="road r5"></div>
+              <div class="route-line route-a"></div>
+              <div class="route-line route-b"></div>
+              <div class="route-line route-c"></div>
+              <div class="zone z1">Downtown</div>
+              <div class="zone z2">Industrial row</div>
+              <div class="zone z3">Arts district</div>
+              <div class="map-callout destination">To featured maker <span>12 min</span></div>
+              <div class="map-callout origin">From your project <span>1.8 mi</span></div>
+              <button class="pin p1 active" type="button" data-maker="0" aria-label="Maker 1001, 3D printing and resin"><span>M1</span></button>
+              <button class="pin p2" type="button" data-maker="1" aria-label="Maker 1002, CNC machining"><span>M2</span></button>
+              <button class="pin p3" type="button" data-maker="2" aria-label="Maker 1003, laser engraving"><span>M3</span></button>
+              <button class="pin p4" type="button" data-maker="3" aria-label="Maker 1004, welding"><span>M4</span></button>
+              <button class="pin p5" type="button" data-maker="4" aria-label="Maker 1005, woodworking"><span>M5</span></button>
+              <button class="pin p6" type="button" data-maker="5" aria-label="Maker 1006, electronics"><span>M6</span></button>
+            </div>
+          </section>
+
+          <aside class="maker-drawer" id="makerDrawer" aria-label="Selected maker details"></aside>
+        </section>
+
+        <section class="section-band customer-profile" id="customer-profile" aria-labelledby="customer-profile-title">
+          <div class="section-heading">
+            <div>
+              <div class="section-kicker">Customer profile</div>
+              <h2 id="customer-profile-title">Saved projects, favorite makers, and rebooking.</h2>
+            </div>
+            <button class="primary-btn" type="button" data-open-modal="customerLogin">Customer Login</button>
+          </div>
+          <div class="customer-profile-grid">
+            <article>
+              <h3>Project requests</h3>
+              <p>Track quote requests, reference photos, files, budgets, timelines, and message threads.</p>
+              <strong>2 active requests</strong>
+            </article>
+            <article>
+              <h3>Saved makers</h3>
+              <p>Keep favorite maker numbers private until a lead is accepted or the maker chooses to reveal details.</p>
+              <strong>5 saved matches</strong>
+            </article>
+            <article>
+              <h3>Rebook history</h3>
+              <p>Repeat a prior project with the same independent maker without re-entering every detail.</p>
+              <strong>3 completed projects</strong>
+            </article>
+          </div>
+        </section>
+
+        <section class="section-band" id="featured" aria-labelledby="featured-title">
+          <div class="section-heading">
+            <div>
+              <div class="section-kicker">Featured makers</div>
+              <h2 id="featured-title">A special page for promoted local maker shops.</h2>
+            </div>
+            <button class="secondary-btn" type="button" data-open-modal="featuredAdmin">Admin featured tool</button>
+          </div>
+          <div class="featured-maker-grid" id="featuredMakerGrid" aria-live="polite"></div>
+        </section>
+
+        <section class="section-band" id="jobs" aria-labelledby="jobs-title">
+          <div class="section-heading">
+            <div>
+              <div class="section-kicker">Requests, messaging, rebooking</div>
+              <h2 id="jobs-title">A simple workflow from idea to booked conversation.</h2>
+            </div>
+            <button class="secondary-btn" type="button" data-open-modal="quoteRequest">Start a request</button>
+          </div>
+          <div class="workflow-grid">
+            <article>
+              <span class="step">01</span>
+              <h3>Describe the job</h3>
+              <p>Upload reference files, deadline, preferred material, budget range, and whether the customer needs design help.</p>
+            </article>
+            <article>
+              <span class="step">02</span>
+              <h3>Compare nearby makers</h3>
+              <p>Filter by machines, categories, calendar availability, verified badges, gear ratings, and travel distance.</p>
+            </article>
+            <article>
+              <span class="step">03</span>
+              <h3>Message in-app</h3>
+              <p>Keep quote questions, file revisions, and appointment details in one internal thread before moving payment off-platform.</p>
+            </article>
+            <article>
+              <span class="step">04</span>
+              <h3>Rebook later</h3>
+              <p>Customers can save favorite shops, repeat a prior request, and invite the same independent maker back for future work.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="section-band split community-training" id="learn" aria-labelledby="learn-title">
+          <div>
+            <div class="section-kicker">Community and content</div>
+            <h2 id="learn-title">Tutorials, plans, ideas, and local shop stories.</h2>
+            <p class="body-copy"><span class="brand-inline"><span>maker</span><span>hatch</span></span> can grow beyond quotes with a CMS-backed learning center, downloadable plans marketplace, community idea boards, and sponsor-friendly placement for tool, filament, laser, CNC, and workshop brands.</p>
+            <div class="media-list">
+              <button type="button" class="media-row active" data-content="tutorials">
+                <span class="play-icon"></span>
+                <span><strong>DIY tutorial videos</strong> Resin print finishing, laser settings, jig building, soldering basics</span>
+              </button>
+              <button type="button" class="media-row" data-content="plans">
+                <span class="download-icon"></span>
+                <span><strong>Downloadable plans</strong> Paid files, free templates, local pickup-ready project kits</span>
+              </button>
+              <button type="button" class="media-row" data-content="ideas">
+                <span class="spark-icon"></span>
+                <span><strong>Idea center</strong> Community prompts, maker showcases, before-and-after builds</span>
+              </button>
+            </div>
+          </div>
+          <div class="community-content-area">
+            <div class="content-preview" id="contentPreview"></div>
+          </div>
+        </section>
+
+        <section class="section-band sponsor-row-section" aria-labelledby="sponsor-row-title">
+          <div class="section-heading">
+            <div>
+              <div class="section-kicker">Sponsored</div>
+              <h2 id="sponsor-row-title">Maker resources from tool and material partners.</h2>
+            </div>
+          </div>
+          <div class="sponsor-row" aria-label="Sponsored maker resources">
+            <article>
+              <strong>Carbide tooling</strong>
+              <p>Save 15% on end mills for aluminum, hardwood, and plastics.</p>
+            </article>
+            <article>
+              <strong>Filament supplier</strong>
+              <p>Bulk PLA, PETG, ASA, and resin delivered to small shops.</p>
+            </article>
+            <article>
+              <strong>Laser materials</strong>
+              <p>Acrylic, plywood, leatherette, and engraving blanks for local makers.</p>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <nav class="mobile-tabs" aria-label="Mobile navigation">
+        <a href="#discover">Map</a>
+        <a href="#featured">Featured</a>
+        <a href="#jobs">Jobs</a>
+        <a href="#learn">Learn</a>
+      </nav>
+    </div>
+
+    <dialog id="quoteRequest" class="modal">
+      <form method="dialog" data-api="backend/api/request_quote.php" enctype="multipart/form-data">
+        <button class="icon-close" aria-label="Close quote request">×</button>
+        <div class="section-kicker">Request custom work</div>
+        <h2>Tell makers what you need.</h2>
+        <label><span>Project summary</span><textarea name="summary" placeholder="Example: CNC cut 12 birch plywood brackets from a DXF file"></textarea></label>
+        <label><span>Reference picture</span><input name="reference_picture" type="file" accept="image/*"></label>
+        <label><span>Budget range</span><select name="budget_range"><option>$40-$100</option><option>$100-$250</option><option>$250-$500</option><option>$500-$1,500</option><option>Need guidance</option></select></label>
+        <div class="form-grid two">
+          <label><span>Timeline</span><select name="timeline_range"><option value="rush_24_hours">Rush 24 hours</option><option value="48_hours">48 hours</option><option value="3_days">3 days</option><option value="5_days">5 days</option><option value="7_days">7 days</option></select></label>
+          <label><span>Quantity</span><input name="quantity" type="number" inputmode="numeric" min="1" value="1"></label>
+        </div>
+        <button class="primary-btn full" value="submit">Send to nearby makers</button>
+        <p class="form-status" aria-live="polite"></p>
+        <p class="fine-print"><span class="brand-inline"><span>maker</span><span>hatch</span></span> introduces leads only. Project payment happens independently between customer and maker.</p>
+      </form>
+    </dialog>
+
+    <dialog id="makerSignup" class="modal">
+      <form method="dialog">
+        <button class="icon-close" aria-label="Close maker signup">×</button>
+        <div class="section-kicker">Maker profile</div>
+        <h2>Claim your local maker listing.</h2>
+        <label><span>Legal name or business name</span><input type="text" placeholder="Example: Chen Fabrication LLC"></label>
+        <label><span>Public shop name</span><input type="text" placeholder="Your studio or maker profile name"></label>
+        <div class="form-grid two">
+          <label><span>Street address</span><input type="text" placeholder="123 Workshop Ave"></label>
+          <label><span>ZIP Code</span><input type="text" inputmode="numeric" placeholder="11201"></label>
+        </div>
+        <div class="form-grid two">
+          <label><span>City</span><input type="text" placeholder="Brooklyn"></label>
+          <label><span>State</span><input type="text" maxlength="2" placeholder="NY"></label>
+        </div>
+        <fieldset class="service-toggle-field">
+          <legend>Services</legend>
+          <div class="service-toggle-grid">
+            <label><input type="checkbox" checked><span>Laser Engraving</span></label>
+            <label><input type="checkbox"><span>Wood Working</span></label>
+            <label><input type="checkbox" checked><span>CNC</span></label>
+            <label><input type="checkbox"><span>Metal Plasma Cutting</span></label>
+            <label><input type="checkbox"><span>Laser Jet</span></label>
+            <label><input type="checkbox" checked><span>3D Printing</span></label>
+            <label><input type="checkbox"><span>Sewing</span></label>
+            <label><input type="checkbox"><span>T-Shirt and Hats</span></label>
+            <label><input type="checkbox"><span>Welding</span></label>
+            <label><input type="checkbox"><span>Design Service</span></label>
+          </div>
+        </fieldset>
+        <div class="form-grid two">
+          <label class="terms-check">
+            <input type="checkbox">
+            <span>Offer shipping</span>
+          </label>
+          <label class="terms-check">
+            <input type="checkbox">
+            <span>Offer in-person or online training</span>
+          </label>
+        </div>
+        <label><span>Custom URL</span><input type="text" placeholder="makerhatch/your-shop"></label>
+        <label class="terms-check">
+          <input type="checkbox" required>
+          <span>I agree to the Maker Terms of Service and understand that makers are independent businesses responsible for their own quotes, work, safety, payments, refunds, and customer agreements.</span>
+        </label>
+        <button class="primary-btn full" value="submit">Create free listing</button>
+      </form>
+    </dialog>
+
+    <dialog id="customerLogin" class="modal">
+      <form method="dialog" data-api="backend/api/customer_login.php">
+        <button class="icon-close" aria-label="Close customer login">×</button>
+        <div class="section-kicker">Customer login</div>
+        <h2>Access your maker requests.</h2>
+        <label><span>Email</span><input name="email" type="email" placeholder="you@example.com" autocomplete="email"></label>
+        <label><span>Password</span><input name="password" type="password" placeholder="Password" autocomplete="current-password"></label>
+        <button class="primary-btn full" value="submit">Login</button>
+        <button class="secondary-btn full" type="button" data-open-modal="customerSignup">Create free customer account</button>
+        <p class="form-status" aria-live="polite"></p>
+      </form>
+    </dialog>
+
+    <dialog id="customerSignup" class="modal">
+      <form method="dialog" data-api="backend/api/customer_signup.php" enctype="multipart/form-data">
+        <button class="icon-close" aria-label="Close customer signup">×</button>
+        <div class="section-kicker">Customer account</div>
+        <h2>Create your free account.</h2>
+        <label><span>Full name</span><input name="full_name" type="text" placeholder="Your name" autocomplete="name"></label>
+        <label><span>User name</span><input name="username" type="text" placeholder="makerfan112" autocomplete="username"></label>
+        <label><span>Profile picture</span><input name="profile_picture" type="file" accept="image/*"></label>
+        <label><span>Email</span><input name="email" type="email" placeholder="you@example.com" autocomplete="email"></label>
+        <label><span>Password</span><input name="password" type="password" placeholder="Create a password" autocomplete="new-password"></label>
+        <label><span>Address optional</span><input name="address" type="text" placeholder="Street address, apartment, or workshop location" autocomplete="street-address"></label>
+        <div class="form-grid two">
+          <label><span>City optional</span><input name="city" type="text" placeholder="Brooklyn" autocomplete="address-level2"></label>
+          <label><span>State optional</span><input name="state" type="text" maxlength="2" placeholder="NY" autocomplete="address-level1"></label>
+        </div>
+        <label><span>ZIP Code</span><input name="zip" type="text" inputmode="numeric" placeholder="11201" autocomplete="postal-code"></label>
+        <button class="primary-btn full" value="submit">Create account</button>
+        <p class="form-status" aria-live="polite"></p>
+      </form>
+    </dialog>
+
+    <dialog id="adsLeadsCheckout" class="modal checkout-modal">
+      <form method="dialog">
+        <button class="icon-close" aria-label="Close ads and leads checkout">×</button>
+        <div class="section-kicker">Ads and leads</div>
+        <h2>Purchase local visibility.</h2>
+        <p class="fine-print">This detailed payment page is for maker memberships, ads, boosted listings, and lead credits only. Fabrication project payments stay outside <span class="brand-inline"><span>maker</span><span>hatch</span></span>.</p>
+        <div class="form-grid two">
+          <label><span>Campaign type</span><select><option>Boosted local listing</option><option>Pay-per-lead credits</option><option>Premium maker membership</option><option>Supplier banner ad</option></select></label>
+          <label><span>Monthly budget</span><select><option>$49/month</option><option>$99/month</option><option>$249/month</option><option>Custom quote</option></select></label>
+        </div>
+        <label><span>Name on card</span><input type="text" placeholder="Alex Maker"></label>
+        <label><span>Card number</span><input type="text" inputmode="numeric" autocomplete="cc-number" placeholder="4242 4242 4242 4242"></label>
+        <div class="form-grid three">
+          <label><span>Exp. month</span><input type="text" inputmode="numeric" autocomplete="cc-exp-month" placeholder="MM"></label>
+          <label><span>Exp. year</span><input type="text" inputmode="numeric" autocomplete="cc-exp-year" placeholder="YY"></label>
+          <label><span>CVC</span><input type="text" inputmode="numeric" autocomplete="cc-csc" placeholder="123"></label>
+        </div>
+        <label><span>Billing ZIP Code</span><input type="text" inputmode="numeric" autocomplete="postal-code" placeholder="11201"></label>
+        <label class="terms-check">
+          <input type="checkbox" required>
+          <span>I agree to the advertising and lead purchase terms, including recurring billing where selected.</span>
+        </label>
+        <button class="primary-btn full" value="submit">Purchase ads and leads</button>
+        <p class="fine-print">Production should use Stripe Elements or hosted Checkout so raw card data is tokenized by Stripe and never stored on <span class="brand-inline"><span>maker</span><span>hatch</span></span> servers.</p>
+      </form>
+    </dialog>
+
+    <dialog id="featuredAdmin" class="modal checkout-modal">
+      <form method="dialog">
+        <button class="icon-close" aria-label="Close featured makers admin">×</button>
+        <div class="section-kicker">Admin only</div>
+        <h2>Featured maker controls.</h2>
+        <p class="fine-print">Admins can mark maker profiles as featured. Featured makers automatically populate the special Featured Makers page.</p>
+        <div class="admin-featured-list" id="featuredAdminList"></div>
+        <button class="primary-btn full" value="submit">Save featured makers</button>
+      </form>
+    </dialog>
+
+    <dialog id="sponsorAdmin" class="modal checkout-modal">
+      <form method="dialog">
+        <button class="icon-close" aria-label="Close sponsor admin">×</button>
+        <div class="section-kicker">Admin only</div>
+        <h2>Sponsor ad manager.</h2>
+        <p class="fine-print">Create and schedule text sponsored ads for tool manufacturers, material suppliers, training partners, and maker software companies.</p>
+        <label><span>Sponsor name</span><input type="text" placeholder="Example: Acme Tooling Co."></label>
+        <label><span>Ad headline</span><input type="text" placeholder="15% off CNC tooling for local makers"></label>
+        <label><span>Ad body</span><textarea placeholder="Short sponsored text that can appear in training, quote tools, and category pages."></textarea></label>
+        <div class="form-grid two">
+          <label><span>Placement</span><select><option>Maker training rail</option><option>Quote calculator</option><option>Search results text ad</option><option>Category page sponsor</option><option>Newsletter sponsor</option></select></label>
+          <label><span>Monthly budget</span><select><option>$99/month</option><option>$249/month</option><option>$499/month</option><option>Custom sponsor package</option></select></label>
+        </div>
+        <div class="form-grid two">
+          <label><span>Start date</span><input type="date"></label>
+          <label><span>End date</span><input type="date"></label>
+        </div>
+        <button class="primary-btn full" value="submit">Save sponsor ad</button>
+      </form>
+    </dialog>
+
+    <dialog id="trainingVideoAdmin" class="modal checkout-modal">
+      <form method="dialog" data-api="backend/api/training_video_upload.php" enctype="multipart/form-data">
+        <button class="icon-close" aria-label="Close training video admin">×</button>
+        <div class="section-kicker">Admin only</div>
+        <h2>Training video manager.</h2>
+        <p class="fine-print">Upload and organize maker training videos for the training section.</p>
+        <label><span>Video title</span><input name="title" type="text" placeholder="Example: Shipping fragile resin prints"></label>
+        <label><span>Video file</span><input name="video_file" type="file" accept="video/mp4,video/webm,video/quicktime"></label>
+        <label><span>Thumbnail image</span><input name="thumbnail_image" type="file" accept="image/*"></label>
+        <div class="form-grid two">
+          <label><span>Category</span><select name="category"><option value="shipping_tips">Shipping tips</option><option value="landing_jobs">Landing jobs</option><option value="quote_calculator">Job quote calculator</option><option value="maker_tools">Maker tools</option></select></label>
+          <label><span>Access</span><select name="access_level"><option value="free">Free</option><option value="maker_members">Maker members only</option><option value="premium_makers">Premium makers only</option><option value="draft">Admin draft</option></select></label>
+        </div>
+        <label><span>Attach sponsor</span><select><option>No sponsor</option><option>Carbide tooling text ad</option><option>Filament supplier text ad</option><option>Laser materials text ad</option></select></label>
+        <button class="primary-btn full" value="submit">Save training video</button>
+        <p class="form-status" aria-live="polite"></p>
+      </form>
+    </dialog>
+
+    <script src="app.js"></script>
+  </body>
+</html>
