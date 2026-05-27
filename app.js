@@ -5,17 +5,21 @@ const makers = [
     initials: "MC",
     url: "makerhatch/mila-prints",
     specialty: "3D printing and resin",
+    zip: "11201",
+    lat: 40.6975,
+    lng: -73.9937,
     distance: "1.8 mi",
     rating: "4.9",
     hammers: 5,
     badge: "Verified shop photos",
     years: "8 years",
     machines: ["Bambu X1C", "Formlabs Form 4", "Prusa XL", "Airbrush booth"],
-    services: ["3D printing", "Resin printing", "Prototype finishing"],
+    services: ["3D printing", "Prototype finishing"],
     offerShipping: true,
     offerTraining: true,
     loggedIn: true,
     responseTime: "about 12 minutes",
+    usualResponseTimes: ["Rush 24 hours", "48 hours", "Flexible"],
     completedJobs: ["prototype enclosure", "miniature batch", "resin master", "camera mount", "display stand", "gear sample"],
     review: "Great communication and clean prototype finishing. The enclosure fit on the first revision.",
     bio: "Fast-turn prototypes, miniatures, enclosures, and small-batch prints with finishing support.",
@@ -29,17 +33,21 @@ const makers = [
     initials: "NC",
     url: "makerhatch/northside-cnc",
     specialty: "CNC machining",
+    zip: "11201",
+    lat: 40.7006,
+    lng: -73.9863,
     distance: "3.4 mi",
     rating: "4.8",
     hammers: 5,
     badge: "Premium maker",
     years: "14 years",
     machines: ["Tormach 1100MX", "Shapeoko Pro", "Fusion 360", "Metrology bench"],
-    services: ["CNC", "Aluminum", "Fixtures"],
+    services: ["CNC machining", "Aluminum", "Fixtures"],
     offerShipping: true,
     offerTraining: false,
     loggedIn: false,
     responseTime: "about 2 hours",
+    usualResponseTimes: ["48 hours", "3 days", "Flexible"],
     completedJobs: ["aluminum bracket", "router template", "fixture plate", "sign blank"],
     review: "Precise parts and clear material guidance before the quote was accepted.",
     bio: "Precision cuts, small aluminum parts, jigs, signs, and shop-ready fixtures.",
@@ -53,17 +61,21 @@ const makers = [
     initials: "LL",
     url: "makerhatch/lumen-laser",
     specialty: "Laser engraving",
+    zip: "11215",
+    lat: 40.6694,
+    lng: -73.9857,
     distance: "4.1 mi",
     rating: "4.7",
     hammers: 5,
     badge: "Rush jobs",
     years: "6 years",
     machines: ["Glowforge Pro", "80W CO2 laser", "Rotary attachment", "Ventilated booth"],
-    services: ["Laser", "Acrylic", "Wood engraving"],
+    services: ["Laser engraving", "Jewelry design", "Acrylic", "Wood engraving"],
     offerShipping: true,
     offerTraining: true,
     loggedIn: true,
     responseTime: "about 18 minutes",
+    usualResponseTimes: ["Rush 24 hours", "48 hours", "3 days"],
     completedJobs: ["event signs", "engraved tags", "acrylic awards", "menu boards", "rotary tumbler job"],
     review: "Helped translate a rough sketch into engraved samples by the next day.",
     bio: "Personalized gifts, branded signage, product labels, acrylic cuts, and event batches.",
@@ -77,6 +89,9 @@ const makers = [
     initials: "FF",
     url: "makerhatch/forge-form",
     specialty: "Welding and metalwork",
+    zip: "11222",
+    lat: 40.7282,
+    lng: -73.9496,
     distance: "6.2 mi",
     rating: "4.9",
     hammers: 5,
@@ -88,6 +103,7 @@ const makers = [
     offerTraining: false,
     loggedIn: false,
     responseTime: "about 1 day",
+    usualResponseTimes: ["3 days", "5 days", "Flexible"],
     completedJobs: ["gate repair", "steel bracket", "table base"],
     review: "Strong metal repair work and practical advice on safer mounting hardware.",
     bio: "Custom brackets, small gates, furniture frames, repairs, and prototype metal assemblies.",
@@ -101,17 +117,21 @@ const makers = [
     initials: "OB",
     url: "makerhatch/oak-bench",
     specialty: "Woodworking",
+    zip: "11211",
+    lat: 40.7133,
+    lng: -73.9567,
     distance: "8.5 mi",
     rating: "4.6",
     hammers: 5,
     badge: "Background checked",
     years: "17 years",
     machines: ["SawStop cabinet saw", "Planer", "CNC router", "Spray booth"],
-    services: ["Wood", "Furniture", "Cabinetry"],
+    services: ["Woodworking", "Furniture", "Cabinetry"],
     offerShipping: false,
     offerTraining: true,
     loggedIn: true,
     responseTime: "about 35 minutes",
+    usualResponseTimes: ["5 days", "7 days", "Flexible"],
     completedJobs: ["floating shelves", "oak bench", "cabinet doors", "walnut tray", "built-in mockup", "repair panel", "desktop riser"],
     review: "Beautiful finish work and thoughtful design feedback for a small built-in.",
     bio: "Built-ins, shelves, furniture repairs, small cabinetry, and hardwood gifts.",
@@ -125,6 +145,9 @@ const makers = [
     initials: "PC",
     url: "makerhatch/patch-circuit",
     specialty: "Electronics prototyping",
+    zip: "11201",
+    lat: 40.6932,
+    lng: -73.9851,
     distance: "11.7 mi",
     rating: "4.8",
     hammers: 5,
@@ -136,11 +159,124 @@ const makers = [
     offerTraining: true,
     loggedIn: true,
     responseTime: "about 25 minutes",
+    usualResponseTimes: ["48 hours", "3 days", "Flexible"],
     completedJobs: ["sensor board", "LED controller", "PCB rework", "diagnostic repair"],
     review: "Diagnosed the board quickly and explained the repair in plain language.",
     bio: "Sensor builds, Arduino prototypes, small PCB rework, lighting controllers, and repair diagnostics.",
     portfolio: ["#3c6f9c", "#52606d", "#126b5b"],
     availability: ["Tue", "Fri", "Sun"],
+    featured: false
+  },
+  {
+    name: "Crabtree Print Works",
+    publicId: "Maker #1007",
+    initials: "CP",
+    url: "makerhatch/crabtree-print-works",
+    specialty: "3D printing",
+    zip: "27612",
+    lat: 35.8396,
+    lng: -78.6770,
+    distance: "1.2 mi",
+    rating: "4.9",
+    hammers: 5,
+    badge: "Fast local pickup",
+    years: "5 years",
+    machines: ["Bambu X1C", "Prusa MK4", "AMS color system", "Dry filament cabinet"],
+    services: ["3D printing", "Prototype finishing", "Small batch parts"],
+    offerShipping: true,
+    offerTraining: false,
+    loggedIn: true,
+    responseTime: "about 20 minutes",
+    usualResponseTimes: ["Rush 24 hours", "48 hours", "Flexible"],
+    completedJobs: ["replacement knob", "camera bracket", "display clips", "board game inserts", "fixture prototype"],
+    review: "Quick turnaround and the fit was right without extra sanding.",
+    bio: "Clean FDM prototypes, replacement parts, display pieces, and short-run printed batches near Crabtree.",
+    portfolio: ["#126b5b", "#f5b547", "#52606d"],
+    availability: ["Mon", "Wed", "Fri"],
+    featured: false
+  },
+  {
+    name: "Glenwood Rapid Prints",
+    publicId: "Maker #1008",
+    initials: "GR",
+    url: "makerhatch/glenwood-rapid-prints",
+    specialty: "3D printing",
+    zip: "27612",
+    lat: 35.8321,
+    lng: -78.7054,
+    distance: "2.9 mi",
+    rating: "4.8",
+    hammers: 5,
+    badge: "Rush jobs",
+    years: "7 years",
+    machines: ["Voron 2.4", "Bambu P1S", "Large-format CoreXY", "PLA/PETG/ASA stock"],
+    services: ["3D printing", "Functional prototypes", "Design Service"],
+    offerShipping: true,
+    offerTraining: true,
+    loggedIn: false,
+    responseTime: "about 1 hour",
+    usualResponseTimes: ["48 hours", "3 days", "Flexible"],
+    completedJobs: ["tool holder", "enclosure vents", "drone mount", "retail stand"],
+    review: "Helped simplify the part before printing and saved material cost.",
+    bio: "Functional prints, enclosure mockups, simple CAD cleanup, and rapid iteration for local builders.",
+    portfolio: ["#3c6f9c", "#126b5b", "#ef6f5e"],
+    availability: ["Tue", "Thu", "Sat"],
+    featured: false
+  },
+  {
+    name: "North Hills Resin Studio",
+    publicId: "Maker #1009",
+    initials: "NH",
+    url: "makerhatch/north-hills-resin",
+    specialty: "3D printing",
+    zip: "27612",
+    lat: 35.8389,
+    lng: -78.6422,
+    distance: "4.6 mi",
+    rating: "4.7",
+    hammers: 5,
+    badge: "Detail prints",
+    years: "4 years",
+    machines: ["Formlabs Form 4", "Elegoo Saturn", "Wash and cure station", "Airbrush bench"],
+    services: ["3D printing", "Miniatures", "Prototype finishing"],
+    offerShipping: false,
+    offerTraining: true,
+    loggedIn: true,
+    responseTime: "about 35 minutes",
+    usualResponseTimes: ["3 days", "5 days", "Flexible"],
+    completedJobs: ["architecture model", "miniature set", "jewelry master", "product sample"],
+    review: "Sharp detail and careful packaging for small delicate pieces.",
+    bio: "High-detail resin printing, finishing, priming, miniatures, masters, and presentation models.",
+    portfolio: ["#f5b547", "#52606d", "#3c6f9c"],
+    availability: ["Mon", "Thu", "Sun"],
+    featured: false
+  },
+  {
+    name: "Blue Ridge Proto Lab",
+    publicId: "Maker #1010",
+    initials: "BR",
+    url: "makerhatch/blue-ridge-proto-lab",
+    specialty: "3D printing",
+    zip: "27612",
+    lat: 35.8555,
+    lng: -78.6901,
+    distance: "7.4 mi",
+    rating: "4.6",
+    hammers: 5,
+    badge: "Prototype support",
+    years: "9 years",
+    machines: ["Prusa XL", "Bambu X1E", "Nylon-capable printer", "Threaded insert station"],
+    services: ["3D printing", "Engineering prototypes", "Design Service"],
+    offerShipping: true,
+    offerTraining: false,
+    loggedIn: true,
+    responseTime: "about 2 hours",
+    usualResponseTimes: ["3 days", "5 days", "Flexible"],
+    completedJobs: ["hinge prototype", "sensor case", "snap-fit revision", "nylon bracket", "demo assembly"],
+    review: "Good design-for-printing feedback and sturdy test parts.",
+    bio: "Engineering-style prototypes, fit checks, threaded inserts, nylon parts, and practical design feedback.",
+    portfolio: ["#52606d", "#126b5b", "#f5b547"],
+    availability: ["Tue", "Wed", "Fri"],
     featured: false
   }
 ];
@@ -166,6 +302,19 @@ const content = {
   }
 };
 
+const adminCustomers = [
+  { id: 501, name: "Ryan Dewitt", email: "ryandewitt@gmail.com", status: "active", role: "admin", requests: 3 },
+  { id: 502, name: "Jamie Carter", email: "jamie@example.com", status: "active", role: "customer", requests: 2 },
+  { id: 503, name: "Priya Shah", email: "priya@example.com", status: "active", role: "customer", requests: 5 },
+  { id: 504, name: "Morgan Lee", email: "morgan@example.com", status: "review", role: "customer", requests: 1 }
+];
+
+const adminReviews = [
+  { maker: "Maker #1001", rating: "4.9", status: "published", body: "Great communication and clean prototype finishing." },
+  { maker: "Maker #1008", rating: "4.8", status: "holding", body: "Needs moderation before publishing." },
+  { maker: "Maker #1005", rating: "4.6", status: "disputed", body: "Maker requested review dispute." }
+];
+
 const serviceOptions = [
   "Laser Engraving",
   "Wood Working",
@@ -176,11 +325,14 @@ const serviceOptions = [
   "Sewing",
   "T-Shirt and Hats",
   "Welding",
-  "Design Service"
+  "Design Service",
+  "Jewelry Design"
 ];
 
 let selectedMaker = 0;
 let selectedFilter = "All";
+let googleMap;
+let googleMapMarkers = [];
 
 function publicMakerLabel(maker) {
   return maker.publicId || "Maker";
@@ -188,6 +340,173 @@ function publicMakerLabel(maker) {
 
 function calculateMakesDone(maker) {
   return maker.completedJobs.reduce((total) => total + 1, 0);
+}
+
+function makerMatchesCategory(maker, category) {
+  if (category === "All") {
+    return true;
+  }
+
+  const normalized = category.toLowerCase();
+  const terms = [maker.specialty, ...maker.services, ...maker.machines].map((term) => term.toLowerCase());
+  return terms.some((term) => term.includes(normalized));
+}
+
+function makerDistanceMiles(maker) {
+  return Number.parseFloat(maker.distance) || 0;
+}
+
+function makerMatchesRange(maker, range) {
+  if (range === "shipping") {
+    return maker.offerShipping;
+  }
+  if (range === "unlimited") {
+    return true;
+  }
+  return makerDistanceMiles(maker) <= Number(range);
+}
+
+function getVisibleMakers() {
+  const zip = document.querySelector("#zipInput")?.value.trim();
+  const range = document.querySelector("#rangeSelect")?.value || "10";
+  return makers.filter((maker) => {
+    const zipMatches = range === "shipping" || range === "unlimited" || !zip || maker.zip === zip;
+    return zipMatches && makerMatchesCategory(maker, selectedFilter) && makerMatchesRange(maker, range);
+  });
+}
+
+function setSelectedCategory(category) {
+  selectedFilter = category;
+  const select = document.querySelector("#categorySelect");
+  if (select && select.value !== category) {
+    select.value = category;
+  }
+  document.querySelectorAll(".chip").forEach((chip) => {
+    chip.classList.toggle("active", chip.dataset.filter === category);
+  });
+}
+
+function applySearch() {
+  const zip = document.querySelector("#zipInput")?.value.trim() || "any ZIP";
+  const rangeSelect = document.querySelector("#rangeSelect");
+  const rangeText = rangeSelect?.selectedOptions[0]?.textContent || "10 miles / 16 km";
+  const visible = getVisibleMakers();
+  const searchArea = rangeSelect?.value === "shipping" ? "with shipping" : `near ${zip}`;
+
+  document.querySelector("#resultCount").textContent = `${visible.length} ${selectedFilter.toLowerCase()} maker${visible.length === 1 ? "" : "s"} ${searchArea} · ${rangeText}`;
+  document.querySelectorAll(".pin").forEach((pin) => {
+    const maker = makers[Number(pin.dataset.maker)];
+    pin.hidden = !visible.includes(maker);
+  });
+  updateGoogleMap(visible);
+  renderMakerList(visible);
+
+  if (visible.length) {
+    renderMaker(makers.indexOf(visible[0]));
+  } else {
+    document.querySelector("#makerDrawer").innerHTML = `
+      <div class="maker-profile-card empty-state">
+        <h2>No makers found in that ZIP code.</h2>
+        <p>Try another nearby ZIP or switch the project type to All.</p>
+      </div>
+    `;
+  }
+}
+
+function renderMakerList(visibleMakers) {
+  const list = document.querySelector("#makerListView");
+  if (!list) {
+    return;
+  }
+
+  list.innerHTML = visibleMakers.length ? visibleMakers.map((maker) => `
+    <article class="maker-list-card">
+      <div class="avatar profile-photo" style="background: linear-gradient(135deg, ${maker.portfolio[0]}, ${maker.portfolio[1]})">${publicMakerLabel(maker).replace("Maker #", "M")}</div>
+      <div>
+        <div class="section-kicker">${maker.specialty} · ${maker.distance}</div>
+        <h3>${publicMakerLabel(maker)}</h3>
+        <p>${maker.bio}</p>
+        <div class="maker-meta">
+          <span>${maker.services.join(", ")}</span>
+          <span>${maker.rating} gear rating</span>
+          <span>${maker.offerShipping ? "Offers shipping" : "Local pickup"}</span>
+        </div>
+      </div>
+      <button class="secondary-btn" type="button" data-list-maker="${makers.indexOf(maker)}">Preview</button>
+    </article>
+  `).join("") : `<div class="empty-state">No matching makers for this search.</div>`;
+
+  list.querySelectorAll("[data-list-maker]").forEach((button) => {
+    button.addEventListener("click", () => renderMaker(button.dataset.listMaker));
+  });
+}
+
+function loadGoogleMaps() {
+  const apiKey = window.MAKERHATCH_GOOGLE_MAPS_API_KEY || "";
+  if (!apiKey || window.google?.maps) {
+    initGoogleMap();
+    return;
+  }
+
+  window.initMakerhatchMap = initGoogleMap;
+  const script = document.createElement("script");
+  script.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(apiKey)}&callback=initMakerhatchMap`;
+  script.async = true;
+  script.defer = true;
+  document.head.appendChild(script);
+}
+
+function initGoogleMap() {
+  const mapElement = document.querySelector("#googleMap");
+  if (!mapElement || !window.google?.maps) {
+    document.querySelector("#mapCanvas")?.classList.remove("google-map-active");
+    return;
+  }
+
+  document.querySelector("#mapCanvas")?.classList.add("google-map-active");
+  googleMap = new window.google.maps.Map(mapElement, {
+    center: { lat: 40.7006, lng: -73.9863 },
+    zoom: 12,
+    disableDefaultUI: true,
+    zoomControl: true,
+    styles: [
+      { featureType: "poi", stylers: [{ visibility: "off" }] },
+      { featureType: "transit", stylers: [{ visibility: "off" }] }
+    ]
+  });
+  updateGoogleMap(getVisibleMakers());
+}
+
+function updateGoogleMap(visibleMakers) {
+  if (!googleMap || !window.google?.maps) {
+    return;
+  }
+
+  googleMapMarkers.forEach((marker) => marker.setMap(null));
+  googleMapMarkers = visibleMakers.map((maker) => {
+    const marker = new window.google.maps.Marker({
+      map: googleMap,
+      position: { lat: maker.lat, lng: maker.lng },
+      title: publicMakerLabel(maker),
+      label: {
+        text: publicMakerLabel(maker).replace("Maker #", "M"),
+        color: "#ffffff",
+        fontSize: "12px",
+        fontWeight: "800"
+      }
+    });
+    marker.addListener("click", () => renderMaker(makers.indexOf(maker)));
+    return marker;
+  });
+
+  if (visibleMakers.length) {
+    const bounds = new window.google.maps.LatLngBounds();
+    visibleMakers.forEach((maker) => bounds.extend({ lat: maker.lat, lng: maker.lng }));
+    googleMap.fitBounds(bounds);
+    if (visibleMakers.length === 1) {
+      googleMap.setZoom(13);
+    }
+  }
 }
 
 function renderMaker(index) {
@@ -214,35 +533,22 @@ function renderMaker(index) {
           <span>${maker.distance}</span>
           <span>${maker.years}</span>
           <span>${calculateMakesDone(maker)} makes completed</span>
-          <span class="${maker.loggedIn ? "online-status" : "offline-status"}">${maker.loggedIn ? "Maker logged in" : "Maker offline"}</span>
           <span>Est. response ${maker.responseTime}</span>
           <span>${maker.offerShipping ? "Offers shipping" : "Local pickup"}</span>
           <span>${maker.offerTraining ? "Training available" : "No training listed"}</span>
         </div>
       </div>
       <div>
-        <h3>${publicMakerLabel(maker)} machines and tools</h3>
-        <div class="machine-list">${maker.machines.map((machine) => `<span>${machine}</span>`).join("")}</div>
-      </div>
-      <div>
         <h3>${publicMakerLabel(maker)} services</h3>
         <p class="service-string">${maker.services.join(", ")}</p>
-      </div>
-      <div>
-        <h3>${publicMakerLabel(maker)} featured review</h3>
-        <blockquote class="review-blurb">"${maker.review}"</blockquote>
       </div>
       <div>
         <h3>${publicMakerLabel(maker)} portfolio gallery</h3>
         <div class="portfolio-grid">${maker.portfolio.map((color) => `<div class="portfolio-tile" style="--tile:${color}"></div>`).join("")}</div>
       </div>
-      <div>
-        <h3>${publicMakerLabel(maker)} availability</h3>
-        <div class="calendar">${["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((day) => `<span class="day ${maker.availability.includes(day) ? "open" : ""}">${day}</span>`).join("")}</div>
-      </div>
       <button class="secondary-btn compact-quote-btn" type="button" data-open-modal="quoteRequest">Request quote from this Maker</button>
     </div>
-    <button class="primary-btn maker-nearby-quote" type="button" data-open-modal="quoteRequest">Request Quote from Maker near me</button>
+    <button class="primary-btn maker-nearby-quote" type="button" data-open-modal="quoteRequest">Request Quote from all Maker near me</button>
   `;
 
   document.querySelectorAll(".pin").forEach((pin) => {
@@ -253,7 +559,7 @@ function renderMaker(index) {
 
 function renderFeaturedMakers() {
   const grid = document.querySelector("#featuredMakerGrid");
-  const featured = makers.filter((maker) => maker.featured);
+  const featured = makers.filter((maker) => maker.offerShipping);
   grid.innerHTML = featured.length ? featured.map((maker, index) => `
     <article class="featured-maker-card">
       <div class="avatar profile-photo" style="background: linear-gradient(135deg, ${maker.portfolio[0]}, ${maker.portfolio[1]})">${publicMakerLabel(maker).replace("Maker #", "M")}</div>
@@ -269,7 +575,7 @@ function renderFeaturedMakers() {
       </div>
       <button class="secondary-btn full" type="button" data-featured-open="${makers.indexOf(maker)}">View maker profile</button>
     </article>
-  `).join("") : `<div class="empty-state">No makers are featured yet. Use the admin featured tool to promote profiles onto this page.</div>`;
+  `).join("") : `<div class="empty-state">No makers currently offer shipping. Use the admin featured tool to turn shipping on for maker profiles.</div>`;
 
   grid.querySelectorAll("[data-featured-open]").forEach((button) => {
     button.addEventListener("click", () => {
@@ -283,21 +589,130 @@ function renderFeaturedAdmin() {
   const list = document.querySelector("#featuredAdminList");
   list.innerHTML = makers.map((maker, index) => `
     <label class="admin-featured-row">
-      <input type="checkbox" data-featured-index="${index}" ${maker.featured ? "checked" : ""}>
+      <input type="checkbox" data-shipping-index="${index}" ${maker.offerShipping ? "checked" : ""}>
       <span>
         <strong>${maker.name}</strong>
-        <small>${maker.specialty} · ${maker.distance}</small>
+        <small>${maker.specialty} · ${maker.distance} · ${maker.zip} · ${maker.offerShipping ? "shipping on" : "shipping off"}</small>
       </span>
     </label>
   `).join("");
 
-  list.querySelectorAll("[data-featured-index]").forEach((input) => {
+  list.querySelectorAll("[data-shipping-index]").forEach((input) => {
     input.addEventListener("change", () => {
-      makers[Number(input.dataset.featuredIndex)].featured = input.checked;
+      makers[Number(input.dataset.shippingIndex)].offerShipping = input.checked;
       renderFeaturedMakers();
+      renderFeaturedAdmin();
     });
   });
 }
+
+function renderAdminDashboard() {
+  const target = document.querySelector("#adminDashboardContent");
+  if (!target) {
+    return;
+  }
+
+  const totalViews = makers.reduce((total, maker) => total + (maker.profileViews || calculateMakesDone(maker) * 18), 0);
+  const topRequested = [...makers]
+    .sort((a, b) => calculateMakesDone(b) - calculateMakesDone(a))
+    .slice(0, 5);
+
+  target.innerHTML = `
+    <div class="admin-metric-grid">
+      <article><strong>${adminCustomers.length}</strong><span>customer accounts</span></article>
+      <article><strong>${makers.length}</strong><span>maker profiles</span></article>
+      <article><strong>${totalViews}</strong><span>profile views</span></article>
+      <article><strong>${topRequested[0]?.publicId || "Maker"}</strong><span>most requested maker</span></article>
+    </div>
+
+    <section class="admin-panel">
+      <div class="admin-panel-heading">
+        <h3>Customers and roles</h3>
+        <button class="secondary-btn" type="button" data-admin-action="add-customer">Add customer</button>
+      </div>
+      <div class="admin-table">
+        ${adminCustomers.map((customer, index) => `
+          <div class="admin-row">
+            <span><strong>${customer.name}</strong><small>${customer.email}</small></span>
+            <span>${customer.role}</span>
+            <span>${customer.status}</span>
+            <span>${customer.requests} requests</span>
+            <button type="button" data-promote-customer="${index}">${customer.role === "admin" ? "Admin" : "Make admin"}</button>
+          </div>
+        `).join("")}
+      </div>
+    </section>
+
+    <section class="admin-panel">
+      <div class="admin-panel-heading">
+        <h3>Makers</h3>
+        <button class="secondary-btn" type="button" data-admin-action="add-maker">Add maker</button>
+      </div>
+      <div class="admin-table">
+        ${makers.map((maker, index) => `
+          <div class="admin-row">
+            <span><strong>${maker.publicId}</strong><small>${maker.name}</small></span>
+            <span>${maker.specialty}</span>
+            <span>${maker.zip}</span>
+            <span>${maker.rating} rating</span>
+            <button type="button" data-maker-approve="${index}">Approve</button>
+            <button type="button" data-maker-suspend="${index}">Suspend</button>
+            <button type="button" data-maker-remove="${index}">Remove</button>
+          </div>
+        `).join("")}
+      </div>
+    </section>
+
+    <section class="admin-panel">
+      <div class="admin-panel-heading">
+        <h3>Profile metrics</h3>
+      </div>
+      <div class="admin-table">
+        ${topRequested.map((maker) => `
+          <div class="admin-row">
+            <span><strong>${maker.publicId}</strong><small>${maker.services.join(", ")}</small></span>
+            <span>${calculateMakesDone(maker)} requests</span>
+            <span>${maker.profileViews || calculateMakesDone(maker) * 18} views</span>
+            <span>${maker.offerShipping ? "shipping" : "local"}</span>
+          </div>
+        `).join("")}
+      </div>
+    </section>
+
+    <section class="admin-panel">
+      <div class="admin-panel-heading">
+        <h3>Reviews and rating controls</h3>
+      </div>
+      <div class="admin-table">
+        ${adminReviews.map((review, index) => `
+          <div class="admin-row">
+            <span><strong>${review.maker}</strong><small>${review.body}</small></span>
+            <span>${review.rating}</span>
+            <span>${review.status}</span>
+            <button type="button" data-review-hold="${index}">Put in holding</button>
+            <button type="button" data-review-rating="${index}">Change rating</button>
+          </div>
+        `).join("")}
+      </div>
+    </section>
+  `;
+
+  target.querySelectorAll("[data-promote-customer]").forEach((button) => {
+    button.addEventListener("click", () => {
+      adminCustomers[Number(button.dataset.promoteCustomer)].role = "admin";
+      renderAdminDashboard();
+    });
+  });
+
+  target.querySelectorAll("[data-review-hold]").forEach((button) => {
+    button.addEventListener("click", () => {
+      adminReviews[Number(button.dataset.reviewHold)].status = "holding";
+      renderAdminDashboard();
+    });
+  });
+}
+
+window.renderAdminDashboard = renderAdminDashboard;
 
 function renderContent(key) {
   const item = content[key];
@@ -312,14 +727,6 @@ function renderContent(key) {
   `;
 }
 
-function applyFilter(filter) {
-  selectedFilter = filter;
-  const visible = filter === "All"
-    ? makers
-    : makers.filter((maker) => maker.services.some((service) => service.includes(filter)));
-  document.querySelector("#resultCount").textContent = `${visible.length} makers within 12 miles`;
-}
-
 function bindModalButtons(scope = document) {
   scope.querySelectorAll("[data-open-modal]").forEach((button) => {
     button.addEventListener("click", () => {
@@ -331,14 +738,27 @@ function bindModalButtons(scope = document) {
       if (button.dataset.openModal === "featuredAdmin") {
         renderFeaturedAdmin();
       }
+      if (button.dataset.openModal === "adminDashboard") {
+        renderAdminDashboard();
+      }
       if (modal && typeof modal.showModal === "function") {
         modal.showModal();
       }
     });
   });
+
+  scope.querySelectorAll(".icon-close").forEach((button) => {
+    button.addEventListener("click", () => {
+      button.closest("dialog")?.close();
+    });
+  });
 }
 
 function bindApiForms() {
+  document.querySelectorAll("input[name='form_started_at']").forEach((input) => {
+    input.value = String(Date.now());
+  });
+
   document.querySelectorAll("form[data-api]").forEach((form) => {
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
@@ -371,7 +791,10 @@ function bindApiForms() {
 
         if (payload.user) {
           document.querySelectorAll(".login-btn").forEach((button) => {
-            button.textContent = payload.user.display_name || "Account";
+            button.textContent = "Your Profile";
+          });
+          document.querySelectorAll(".admin-only").forEach((button) => {
+            button.hidden = payload.user.role !== "admin";
           });
         }
       } catch (error) {
@@ -388,22 +811,46 @@ function bindApiForms() {
   });
 }
 
+async function loadSession() {
+  try {
+    const response = await fetch("backend/api/session.php", { credentials: "same-origin" });
+    const payload = await response.json();
+    if (response.ok && payload.user) {
+      document.querySelectorAll(".login-btn").forEach((button) => {
+        button.textContent = "Your Profile";
+      });
+      document.querySelectorAll(".admin-only").forEach((button) => {
+        button.hidden = payload.user.role !== "admin";
+      });
+    }
+  } catch (error) {
+    // Static previews cannot read PHP sessions; the live PHP host will.
+  }
+}
+
 document.querySelectorAll(".pin").forEach((pin) => {
   pin.addEventListener("click", () => renderMaker(pin.dataset.maker));
 });
 
 document.querySelectorAll(".chip").forEach((chip) => {
   chip.addEventListener("click", () => {
-    document.querySelectorAll(".chip").forEach((item) => item.classList.remove("active"));
-    chip.classList.add("active");
-    applyFilter(chip.dataset.filter);
+    setSelectedCategory(chip.dataset.filter);
+    applySearch();
   });
 });
+
+document.querySelector("#categorySelect").addEventListener("change", (event) => {
+  setSelectedCategory(event.target.value);
+  applySearch();
+});
+
+document.querySelector("#rangeSelect").addEventListener("change", applySearch);
 
 document.querySelectorAll("[data-view]").forEach((button) => {
   button.addEventListener("click", () => {
     document.querySelectorAll("[data-view]").forEach((item) => item.classList.remove("active"));
     button.classList.add("active");
+    document.querySelector(".map-stage")?.classList.toggle("list-mode", button.dataset.view === "list");
   });
 });
 
@@ -416,9 +863,8 @@ document.querySelectorAll("[data-content]").forEach((button) => {
 });
 
 document.querySelector("[data-action='refreshMakers']").addEventListener("click", () => {
-  const category = document.querySelector("#categorySelect").value;
-  const location = document.querySelector("#locationInput").value || "your area";
-  document.querySelector("#resultCount").textContent = `6 ${category.toLowerCase()} makers near ${location}`;
+  setSelectedCategory(document.querySelector("#categorySelect").value);
+  applySearch();
 });
 
 document.querySelectorAll(".modal").forEach((modal) => {
@@ -431,6 +877,9 @@ document.querySelectorAll(".modal").forEach((modal) => {
 
 bindModalButtons();
 bindApiForms();
+loadSession();
 renderMaker(0);
 renderContent("tutorials");
 renderFeaturedMakers();
+loadGoogleMaps();
+applySearch();

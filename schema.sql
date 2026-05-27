@@ -9,6 +9,7 @@ CREATE TABLE users (
   display_name VARCHAR(120) NOT NULL,
   username VARCHAR(80) UNIQUE,
   avatar_path VARCHAR(255),
+  account_status ENUM('pending', 'active', 'suspended', 'removed') DEFAULT 'active',
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
@@ -17,6 +18,7 @@ CREATE TABLE customer_profiles (
   id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   user_id BIGINT UNSIGNED NOT NULL,
   address_line VARCHAR(255),
+  business_phone VARCHAR(40),
   city VARCHAR(100),
   state_region VARCHAR(100),
   postal_code VARCHAR(20),
@@ -41,12 +43,16 @@ CREATE TABLE maker_profiles (
   estimated_response_minutes INT UNSIGNED,
   address_city VARCHAR(100),
   address_region VARCHAR(100),
+  business_phone VARCHAR(40),
+  postal_code VARCHAR(20),
   latitude DECIMAL(10, 7),
   longitude DECIMAL(10, 7),
   availability_json JSON,
   verification_status ENUM('none', 'identity', 'shop_photos', 'insurance_uploaded') DEFAULT 'none',
   membership_plan ENUM('free', 'premium_19', 'premium_29', 'premium_49') DEFAULT 'free',
+  approval_status ENUM('pending', 'approved', 'suspended', 'removed') DEFAULT 'pending',
   is_featured BOOLEAN DEFAULT FALSE,
+  profile_views INT UNSIGNED DEFAULT 0,
   featured_at TIMESTAMP NULL,
   stripe_customer_id VARCHAR(120),
   stripe_subscription_id VARCHAR(120),
@@ -147,9 +153,35 @@ CREATE TABLE reviews (
   gear_rating TINYINT UNSIGNED NOT NULL CHECK (gear_rating BETWEEN 1 AND 5),
   body TEXT,
   moderation_status ENUM('pending', 'published', 'hidden', 'disputed') DEFAULT 'pending',
+  held_by_admin_id BIGINT UNSIGNED,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   FOREIGN KEY (maker_id) REFERENCES maker_profiles(id) ON DELETE CASCADE,
-  FOREIGN KEY (customer_id) REFERENCES users(id)
+  FOREIGN KEY (customer_id) REFERENCES users(id),
+  FOREIGN KEY (held_by_admin_id) REFERENCES users(id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE site_events (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  user_id BIGINT UNSIGNED,
+  event_type VARCHAR(80) NOT NULL,
+  subject_type VARCHAR(80),
+  subject_id BIGINT UNSIGNED,
+  metadata_json JSON,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL,
+  INDEX idx_site_events_type_created (event_type, created_at),
+  INDEX idx_site_events_subject (subject_type, subject_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE admin_audit_log (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  admin_user_id BIGINT UNSIGNED NOT NULL,
+  action VARCHAR(120) NOT NULL,
+  subject_type VARCHAR(80) NOT NULL,
+  subject_id BIGINT UNSIGNED NOT NULL,
+  notes TEXT,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (admin_user_id) REFERENCES users(id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 CREATE TABLE review_disputes (

@@ -6,11 +6,13 @@ require_once __DIR__ . '/../lib/bootstrap.php';
 require_once __DIR__ . '/../lib/upload.php';
 
 mh_require_method('POST');
+mh_reject_likely_bot_submission();
 
 $name = mh_input_string('full_name', 120);
 $username = mh_input_string('username', 80);
 $email = mh_input_string('email', 190);
 $password = mh_input_string('password', 255);
+$businessPhone = mh_input_string('business_phone', 40, false);
 $address = mh_input_string('address', 255, false);
 $city = mh_input_string('city', 100, false);
 $state = mh_input_string('state', 50, false);
@@ -51,11 +53,12 @@ try {
 
     $userId = (int)$pdo->lastInsertId();
     $profile = $pdo->prepare(
-        'INSERT INTO customer_profiles (user_id, address_line, city, state_region, postal_code)
-         VALUES (:user_id, :address_line, :city, :state_region, :postal_code)'
+        'INSERT INTO customer_profiles (user_id, business_phone, address_line, city, state_region, postal_code)
+         VALUES (:user_id, :business_phone, :address_line, :city, :state_region, :postal_code)'
     );
     $profile->execute([
         'user_id' => $userId,
+        'business_phone' => $businessPhone,
         'address_line' => $address,
         'city' => $city,
         'state_region' => $state,
@@ -79,4 +82,3 @@ try {
     }
     throw $exception;
 }
-

@@ -86,6 +86,20 @@ function mh_input_string(string $key, int $max = 255, bool $required = true): ?s
     return $value;
 }
 
+function mh_reject_likely_bot_submission(): void
+{
+    $honeypot = trim((string)($_POST['website_url'] ?? ''));
+    if ($honeypot !== '') {
+        mh_json(['ok' => false, 'error' => 'Submission rejected'], 422);
+    }
+
+    $startedAt = (int)($_POST['form_started_at'] ?? 0);
+    $elapsedMs = (int)(microtime(true) * 1000) - $startedAt;
+    if ($startedAt <= 0 || $elapsedMs < 2500) {
+        mh_json(['ok' => false, 'error' => 'Please wait a moment before submitting'], 422);
+    }
+}
+
 function mh_current_user(): ?array
 {
     mh_start_session();
@@ -104,3 +118,12 @@ function mh_login_user(array $user): void
     ];
 }
 
+function mh_require_admin(): array
+{
+    $user = mh_current_user();
+    if (!$user || ($user['role'] ?? null) !== 'admin') {
+        mh_json(['ok' => false, 'error' => 'Admin login required'], 401);
+    }
+
+    return $user;
+}

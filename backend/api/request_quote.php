@@ -6,6 +6,7 @@ require_once __DIR__ . '/../lib/bootstrap.php';
 require_once __DIR__ . '/../lib/upload.php';
 
 mh_require_method('POST');
+mh_reject_likely_bot_submission();
 
 $user = mh_current_user();
 if (!$user || $user['role'] !== 'customer') {
@@ -46,4 +47,3 @@ $stmt->execute([
 ]);
 
 mh_json(['ok' => true, 'job_request_id' => (int)mh_db()->lastInsertId()], 201);
-
