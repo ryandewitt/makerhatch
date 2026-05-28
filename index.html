@@ -7,22 +7,27 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=20260527c">
+    <link rel="stylesheet" href="styles.css?v=20260527k">
   </head>
   <body>
     <div class="app-shell">
       <header class="topbar">
         <a class="brand" href="#discover" aria-label="makerhatch home">
-          <span class="brand-mark">m</span>
           <span class="brand-word"><span class="brand-maker">maker</span><span class="brand-hatch">hatch</span></span>
+          <img class="brand-logo" src="graphics/1x/makerhatch_logo.png" alt="" aria-hidden="true">
         </a>
         <nav class="desktop-nav" aria-label="Primary navigation">
           <a href="#featured">Featured Makers</a>
           <a href="#learn">Learn</a>
         </nav>
         <div class="top-actions">
-          <button class="ghost-btn admin-only" type="button" data-open-modal="adminDashboard" hidden>Admin</button>
-          <button class="ghost-btn login-btn" type="button" data-open-modal="customerLogin">Profile</button>
+          <button class="ghost-btn admin-only" type="button" data-admin-link hidden>Admin</button>
+          <div class="user-pill" id="userPill" hidden>
+            <span class="user-avatar" id="userAvatar">U</span>
+            <span id="userLabel">Logged in</span>
+            <button class="logout-link" type="button" data-action="logout">Logout</button>
+          </div>
+          <button class="ghost-btn login-btn" type="button" data-open-modal="customerLogin">Login</button>
           <button class="ghost-btn" type="button" data-open-modal="makerSignup">List your Maker Shop</button>
           <button class="primary-btn" type="button" data-open-modal="quoteRequest">Find Makers</button>
         </div>
@@ -32,8 +37,8 @@
         <section class="workspace" id="discover" aria-labelledby="discover-title">
           <aside class="search-panel">
             <div class="section-kicker">Nearby custom work</div>
-            <h1 id="discover-title">Find and hatch a maker near you.</h1>
-            <p class="lead"><span class="brand-inline"><span>maker</span><span>hatch</span></span> introduces your trusted maker, you'll handle the project specifics and payment directly with them.</p>
+            <h1 id="discover-title">Find and a trusted maker near you.</h1>
+            <p class="lead">Need a Maker? <span class="brand-inline"><span>maker</span><span>hatch</span></span> can help you discover and connect with a trusted maker in your backyard. You’ll handle the project details and payment directly with them.</p>
 
             <form class="search-card" aria-label="Search nearby makers">
               <label>
@@ -72,7 +77,7 @@
             </form>
 
             <div class="liability-note">
-              Makers are independent businesses. <span class="brand-inline"><span>maker</span><span>hatch</span></span> does not employ makers, hold escrow, process fabrication payments, guarantee workmanship, or resolve off-platform payment disputes.
+              Makers are independent businesses. <span class="brand-inline"><span>maker</span><span>hatch</span></span> does not employ makers, hold escrow, process fabrication payments, guarantee workmanship, accept liability for job site injuries, or resolve off-platform payment disputes.
             </div>
           </aside>
 
@@ -126,10 +131,11 @@
               <h2 id="customer-profile-title">Saved projects, favorite makers, and rebooking.</h2>
             </div>
             <div class="section-actions">
-              <button class="secondary-btn" type="button" data-open-modal="customerSignup">Edit customer profile settings</button>
+              <button class="secondary-btn" type="button" data-profile-edit="customer">Edit customer profile settings</button>
               <button class="primary-btn" type="button" data-open-modal="customerLogin">Customer Login</button>
             </div>
           </div>
+          <div class="account-summary" id="accountSummary" hidden></div>
           <div class="customer-profile-grid">
             <article>
               <h3>Project requests</h3>
@@ -330,7 +336,51 @@
             </article>
           </div>
         </section>
+
+        <section class="section-band terms-section" id="cookie-policy" aria-labelledby="cookie-policy-title">
+          <div class="section-heading">
+            <div>
+              <div class="section-kicker">Cookie Policy</div>
+              <h2 id="cookie-policy-title">How makerhatch uses cookies.</h2>
+            </div>
+          </div>
+          <div class="terms-grid">
+            <article>
+              <h3>Essential cookies</h3>
+              <p>Used for login sessions, account security, form protection, and remembering basic site preferences.</p>
+            </article>
+            <article>
+              <h3>Analytics cookies</h3>
+              <p>May be used to understand page views, search behavior, profile views, and site performance so the marketplace can improve.</p>
+            </article>
+            <article>
+              <h3>Your choice</h3>
+              <p>You can accept cookies or choose essential-only cookies. Future account settings should include a way to update this preference.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="section-band admin-page" id="admin" aria-labelledby="admin-title" hidden>
+          <div class="section-heading">
+            <div>
+              <div class="section-kicker">Admin backend</div>
+              <h2 id="admin-title">Admin controls and marketplace metrics.</h2>
+            </div>
+          </div>
+          <div class="admin-dashboard" id="adminDashboardContent" aria-live="polite"></div>
+        </section>
       </main>
+
+      <footer class="site-footer">
+        <div>
+          <strong><span class="brand-inline"><span>maker</span><span>hatch</span></span></strong>
+          <p>Site owned and operated by Context Communications LLC.</p>
+        </div>
+        <nav aria-label="Footer links">
+          <a href="#terms">Terms of Service</a>
+          <a href="#cookie-policy">Cookie Policy</a>
+        </nav>
+      </footer>
 
       <nav class="mobile-tabs" aria-label="Mobile navigation">
         <a href="#discover">Map</a>
@@ -338,6 +388,17 @@
         <a href="#learn">Learn</a>
       </nav>
     </div>
+
+    <section class="cookie-banner" id="cookieBanner" aria-label="Cookie agreement" hidden>
+      <div>
+        <strong>Cookie Policy</strong>
+        <p>makerhatch uses essential cookies for login sessions and may use analytics cookies to understand site use. By selecting Accept, you agree to our <a href="#cookie-policy">Cookie Policy</a>.</p>
+      </div>
+      <div class="cookie-actions">
+        <button class="secondary-btn" type="button" data-cookie-choice="essential">Essential only</button>
+        <button class="primary-btn" type="button" data-cookie-choice="accept">Accept cookies</button>
+      </div>
+    </section>
 
     <dialog id="quoteRequest" class="modal">
       <form method="dialog" data-api="backend/api/request_quote.php" enctype="multipart/form-data">
@@ -380,56 +441,69 @@
     </dialog>
 
     <dialog id="makerSignup" class="modal">
-      <form method="dialog">
+      <form method="dialog" data-api="backend/api/maker_signup.php" enctype="multipart/form-data">
         <button class="icon-close" type="button" aria-label="Close maker signup">x</button>
         <div class="section-kicker">Maker profile</div>
         <h2>Claim your maker listing</h2>
-        <label><span>Legal name or business name</span><input type="text" placeholder="Example: Chen Fabrication LLC"></label>
-        <label><span>Public shop name</span><input type="text" placeholder="Your studio or maker profile name"></label>
+        <label><span>Legal name or business name</span><input name="legal_name" type="text" placeholder="Example: Chen Fabrication LLC"></label>
+        <label><span>Public shop name</span><input name="shop_name" type="text" placeholder="Your studio or maker profile name"></label>
+        <div class="form-grid two">
+          <label><span>User name</span><input name="username" type="text" placeholder="hacklab" autocomplete="username"></label>
+          <label><span>Password</span><input name="password" type="password" placeholder="Create a password" autocomplete="new-password"></label>
+        </div>
+        <div class="url-preview" aria-live="polite">
+          <span>Maker URL</span>
+          <strong data-maker-url-preview>makerhatch/username</strong>
+        </div>
         <div class="form-grid two">
           <label><span>Email required</span><input name="email" type="email" placeholder="shop@example.com" autocomplete="email" required=""></label>
           <label><span>Business phone optional</span><input name="business_phone" type="tel" placeholder="(555) 123-4567" autocomplete="tel"></label>
         </div>
         <div class="form-grid two">
-          <label><span>Street address</span><input type="text" placeholder="123 Workshop Ave"></label>
-          <label><span>ZIP Code</span><input type="text" inputmode="numeric" placeholder="11201"></label>
+          <label><span>Street address</span><input name="address" type="text" placeholder="123 Workshop Ave"></label>
+          <label><span>ZIP Code</span><input name="zip" type="text" inputmode="numeric" placeholder="11201"></label>
         </div>
         <div class="form-grid two">
-          <label><span>City</span><input type="text" placeholder="Brooklyn"></label>
-          <label><span>State</span><input type="text" maxlength="2" placeholder="NY"></label>
+          <label><span>City</span><input name="city" type="text" placeholder="Brooklyn"></label>
+          <label><span>State</span><input name="state" type="text" maxlength="2" placeholder="NY"></label>
         </div>
         <fieldset class="service-toggle-field">
           <legend>Services</legend>
           <div class="service-toggle-grid">
-            <label><input type="checkbox" checked=""><span>Laser Engraving</span></label>
-            <label><input type="checkbox"><span>Wood Working</span></label>
-            <label><input type="checkbox"><span>CNC</span></label>
-            <label><input type="checkbox"><span>Metal Plasma Cutting</span></label>
-            <label><input type="checkbox"><span>Laser Jet</span></label>
-            <label><input type="checkbox"><span>3D Printing</span></label>
-            <label><input type="checkbox"><span>Sewing</span></label>
-            <label><input type="checkbox"><span>T-Shirt and Hats</span></label>
-            <label><input type="checkbox"><span>Welding</span></label>
-            <label><input type="checkbox"><span>Design Service</span></label>
-            <label><input type="checkbox"><span>Jewelry Design</span></label>
+            <label><input name="services[]" value="Laser Engraving" type="checkbox" checked=""><span>Laser Engraving</span></label>
+            <label><input name="services[]" value="Wood Working" type="checkbox"><span>Wood Working</span></label>
+            <label><input name="services[]" value="CNC" type="checkbox"><span>CNC</span></label>
+            <label><input name="services[]" value="Metal Plasma Cutting" type="checkbox"><span>Metal Plasma Cutting</span></label>
+            <label><input name="services[]" value="Laser Jet" type="checkbox"><span>Laser Jet</span></label>
+            <label><input name="services[]" value="3D Printing" type="checkbox"><span>3D Printing</span></label>
+            <label><input name="services[]" value="Sewing" type="checkbox"><span>Sewing</span></label>
+            <label><input name="services[]" value="T-Shirt and Hats" type="checkbox"><span>T-Shirt and Hats</span></label>
+            <label><input name="services[]" value="Welding" type="checkbox"><span>Welding</span></label>
+            <label><input name="services[]" value="Design Service" type="checkbox"><span>Design Service</span></label>
+            <label><input name="services[]" value="Jewelry Design" type="checkbox"><span>Jewelry Design</span></label>
           </div>
         </fieldset>
         <div class="form-grid two">
-          <label class="terms-check"><input type="checkbox"><span>Offer shipping</span></label>
-          <label class="terms-check"><input type="checkbox"><span>Offer in-person or online training</span></label>
+          <label class="terms-check"><input name="offer_shipping" value="1" type="checkbox"><span>Offer shipping</span></label>
+          <label class="terms-check"><input name="offer_training" value="1" type="checkbox"><span>Offer in-person or online training</span></label>
         </div>
         <fieldset class="service-toggle-field">
           <legend>Usual response times</legend>
           <div class="service-toggle-grid response-toggle-grid">
-            <label><input type="checkbox"><span>Rush 24 hours</span></label>
-            <label><input type="checkbox"><span>48 hours</span></label>
-            <label><input type="checkbox"><span>3 days</span></label>
-            <label><input type="checkbox"><span>5 days</span></label>
-            <label><input type="checkbox"><span>7 days</span></label>
-            <label><input type="checkbox"><span>Flexible</span></label>
+            <label><input name="response_times[]" value="Rush 24 hours" type="checkbox"><span>Rush 24 hours</span></label>
+            <label><input name="response_times[]" value="48 hours" type="checkbox"><span>48 hours</span></label>
+            <label><input name="response_times[]" value="3 days" type="checkbox"><span>3 days</span></label>
+            <label><input name="response_times[]" value="5 days" type="checkbox"><span>5 days</span></label>
+            <label><input name="response_times[]" value="7 days" type="checkbox"><span>7 days</span></label>
+            <label><input name="response_times[]" value="Flexible" type="checkbox"><span>Flexible</span></label>
           </div>
         </fieldset>
-        <label><span>Custom URL</span><input type="text" placeholder="makerhatch/your-shop"></label>
+        <label class="portfolio-upload-field">
+          <span>Portfolio gallery photos</span>
+          <input name="portfolio_photos[]" type="file" accept="image/jpeg,image/png,image/webp" multiple data-portfolio-upload>
+          <small>Upload up to 3 photos. They will be cropped to 720x480 for maker previews.</small>
+        </label>
+        <div class="portfolio-upload-preview" data-portfolio-preview aria-live="polite"></div>
         <label class="bot-field" aria-hidden="true"><span>Leave this field blank</span><input name="website_url" type="text" tabindex="-1" autocomplete="off"></label>
         <input type="hidden" name="form_started_at" value="">
         <label class="terms-check">
@@ -437,6 +511,7 @@
           <span>I agree to the <a href="#terms">Maker Terms of Service</a> and understand that makers are independent businesses responsible for their own quotes, work, safety, payments, refunds, and customer agreements.</span>
         </label>
         <button class="primary-btn full" value="submit">Create free listing</button>
+        <p class="form-status" aria-live="polite"></p>
       </form>
     </dialog>
 
@@ -448,7 +523,28 @@
         <label><span>Email</span><input name="email" type="email" placeholder="you@example.com" autocomplete="email"></label>
         <label><span>Password</span><input name="password" type="password" placeholder="Password" autocomplete="current-password"></label>
         <button class="primary-btn full" value="submit">Login</button>
+        <button class="text-btn" type="button" data-open-modal="passwordReset">Lost password?</button>
         <button class="secondary-btn full" type="button" data-open-modal="customerSignup">Create free customer account</button>
+        <p class="form-status" aria-live="polite"></p>
+      </form>
+    </dialog>
+
+    <dialog id="passwordReset" class="modal">
+      <form method="dialog" data-api="backend/api/password_reset_request.php">
+        <button class="icon-close" type="button" aria-label="Close lost password">x</button>
+        <div class="section-kicker">Lost password</div>
+        <h2>Reset your password.</h2>
+        <p class="fine-print">Enter the email for any makerhatch customer, maker, or admin account. If the account exists, a reset token will be prepared.</p>
+        <label><span>Email</span><input name="email" type="email" placeholder="you@example.com" autocomplete="email"></label>
+        <button class="primary-btn full" value="submit">Send reset instructions</button>
+        <p class="form-status" aria-live="polite"></p>
+      </form>
+      <form method="dialog" data-api="backend/api/password_reset_confirm.php" class="modal-subform">
+        <h3>Have a reset token?</h3>
+        <label><span>Reset token</span><input name="token" type="text" placeholder="Paste reset token"></label>
+        <label><span>New password</span><input name="password" type="password" placeholder="New password" autocomplete="new-password"></label>
+        <label><span>Confirm password</span><input name="password_confirm" type="password" placeholder="Confirm password" autocomplete="new-password"></label>
+        <button class="secondary-btn full" value="submit">Reset password</button>
         <p class="form-status" aria-live="polite"></p>
       </form>
     </dialog>
@@ -460,7 +556,27 @@
         <h2>Create your free account.</h2>
         <label><span>Full name</span><input name="full_name" type="text" placeholder="Your name" autocomplete="name"></label>
         <label><span>User name</span><input name="username" type="text" placeholder="makerfan112" autocomplete="username"></label>
-        <label><span>Profile picture</span><input name="profile_picture" type="file" accept="image/*"></label>
+        <fieldset class="profile-picture-editor">
+          <legend>Profile picture</legend>
+          <div class="profile-crop-tool">
+            <div class="profile-crop-frame" id="profileCropFrame">
+              <img id="profileCropImage" alt="Profile picture preview" hidden>
+              <span id="profileCropInitial">U</span>
+            </div>
+            <div class="profile-crop-controls">
+              <label><span>Upload picture</span><input name="profile_picture" type="file" accept="image/*"></label>
+              <label><span>Zoom</span><input name="avatar_crop_zoom" type="range" min="1" max="2.5" step="0.05" value="1"></label>
+              <div class="profile-position-controls" aria-label="Crop position">
+                <button type="button" data-crop-move="up">Up</button>
+                <button type="button" data-crop-move="down">Down</button>
+                <button type="button" data-crop-move="left">Left</button>
+                <button type="button" data-crop-move="right">Right</button>
+              </div>
+            </div>
+          </div>
+          <input type="hidden" name="avatar_crop_x" value="50">
+          <input type="hidden" name="avatar_crop_y" value="50">
+        </fieldset>
         <label><span>Email required</span><input name="email" type="email" placeholder="you@example.com" autocomplete="email" required=""></label>
         <label><span>Business phone optional</span><input name="business_phone" type="tel" placeholder="(555) 123-4567" autocomplete="tel"></label>
         <label><span>Password</span><input name="password" type="password" placeholder="Create a password" autocomplete="new-password"></label>
@@ -516,15 +632,6 @@
       </form>
     </dialog>
 
-    <dialog id="adminDashboard" class="modal admin-dashboard-modal">
-      <form method="dialog">
-        <button class="icon-close" type="button" aria-label="Close admin dashboard">x</button>
-        <div class="section-kicker">Admin backend</div>
-        <h2>Admin controls and marketplace metrics.</h2>
-        <div class="admin-dashboard" id="adminDashboardContent" aria-live="polite"></div>
-      </form>
-    </dialog>
-
     <dialog id="sponsorAdmin" class="modal checkout-modal">
       <form method="dialog">
         <button class="icon-close" type="button" aria-label="Close sponsor admin">x</button>
@@ -566,8 +673,8 @@
     </dialog>
 
     <script>
-      window.MAKERHATCH_GOOGLE_MAPS_API_KEY = "AIzaSyAZLqMFfR8JneZUIoHsE5XQxDVZ8E3_IDg";
+      window.MAKERHATCH_GOOGLE_MAPS_API_KEY = "";
     </script>
-    <script src="app.js?v=20260527d"></script>
+    <script src="app.js?v=20260527l"></script>
   </body>
 </html>

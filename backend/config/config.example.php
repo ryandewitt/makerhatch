@@ -17,6 +17,7 @@ return [
     'uploads' => [
         'profile_pictures' => __DIR__ . '/../../uploads/profile-pictures',
         'request_images' => __DIR__ . '/../../uploads/request-images',
+        'portfolio_items' => __DIR__ . '/../../uploads/portfolio-items',
         'training_videos' => __DIR__ . '/../../uploads/training-videos',
         'training_thumbnails' => __DIR__ . '/../../uploads/training-thumbnails',
         'max_image_bytes' => 5242880,
@@ -32,4 +33,3 @@ return [
         'geocoding_server_key' => 'AIza_REPLACE_ME',
     ],
 ];
-

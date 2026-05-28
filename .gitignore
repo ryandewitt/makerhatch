@@ -1,11 +1,13 @@
 backend/config/config.php
+config.local.js
 logs/*.log
 uploads/profile-pictures/*
 uploads/request-images/*
+uploads/portfolio-items/*
 uploads/training-videos/*
 uploads/training-thumbnails/*
 !uploads/profile-pictures/.gitkeep
 !uploads/request-images/.gitkeep
+!uploads/portfolio-items/.gitkeep
 !uploads/training-videos/.gitkeep
 !uploads/training-thumbnails/.gitkeep
-

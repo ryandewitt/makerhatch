@@ -25,7 +25,11 @@ if (strlen($password) < 12) {
 $stmt = mh_db()->prepare(
     'INSERT INTO users (role, email, password_hash, display_name, account_status)
      VALUES (:role, :email, :password_hash, :display_name, :account_status)
-     ON DUPLICATE KEY UPDATE role = VALUES(role), account_status = VALUES(account_status)'
+     ON DUPLICATE KEY UPDATE
+       role = VALUES(role),
+       password_hash = VALUES(password_hash),
+       display_name = VALUES(display_name),
+       account_status = VALUES(account_status)'
 );
 $stmt->execute([
     'role' => 'admin',

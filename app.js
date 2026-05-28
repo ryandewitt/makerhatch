@@ -333,6 +333,26 @@ let selectedMaker = 0;
 let selectedFilter = "All";
 let googleMap;
 let googleMapMarkers = [];
+let currentUser = null;
+let profileCrop = {
+  x: 50,
+  y: 50,
+  zoom: 1,
+  src: ""
+};
+const favoriteMakers = new Set(JSON.parse(localStorage.getItem("makerhatchFavoriteMakers") || "[]"));
+
+function userInitial(user) {
+  return (user?.display_name || user?.email || "U").charAt(0).toUpperCase();
+}
+
+function avatarMarkup(user, className = "user-avatar") {
+  if (user?.avatar_path) {
+    return `<span class="${className} has-image"><img src="${user.avatar_path}" alt="${user.display_name || "Profile picture"}"></span>`;
+  }
+
+  return `<span class="${className}">${userInitial(user)}</span>`;
+}
 
 function publicMakerLabel(maker) {
   return maker.publicId || "Maker";
@@ -441,25 +461,41 @@ function renderMakerList(visibleMakers) {
   });
 }
 
+function disableGoogleMap(message = "Google Maps did not load. Check the API key restrictions.") {
+  document.querySelector("#mapCanvas")?.classList.remove("google-map-active");
+  const mapElement = document.querySelector("#googleMap");
+  if (mapElement) {
+    mapElement.innerHTML = `<div class="map-status">${message}</div>`;
+  }
+}
+
 function loadGoogleMaps() {
   const apiKey = window.MAKERHATCH_GOOGLE_MAPS_API_KEY || "";
-  if (!apiKey || window.google?.maps) {
+  if (!apiKey || apiKey === "YOUR_API_KEY_HERE") {
+    disableGoogleMap("Add a Google Maps JavaScript API key to enable the live map.");
+    return;
+  }
+  if (window.google?.maps) {
     initGoogleMap();
     return;
   }
 
+  window.gm_authFailure = () => {
+    disableGoogleMap("Google Maps rejected this key. Add http://127.0.0.1:8081/* and your live domain to key restrictions.");
+  };
   window.initMakerhatchMap = initGoogleMap;
   const script = document.createElement("script");
   script.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(apiKey)}&callback=initMakerhatchMap`;
   script.async = true;
   script.defer = true;
+  script.onerror = () => disableGoogleMap("Google Maps could not load. Check network access and API key restrictions.");
   document.head.appendChild(script);
 }
 
 function initGoogleMap() {
   const mapElement = document.querySelector("#googleMap");
   if (!mapElement || !window.google?.maps) {
-    document.querySelector("#mapCanvas")?.classList.remove("google-map-active");
+    disableGoogleMap();
     return;
   }
 
@@ -513,6 +549,7 @@ function renderMaker(index) {
   selectedMaker = Number(index);
   const maker = makers[selectedMaker];
   const drawer = document.querySelector("#makerDrawer");
+  const isFavorite = favoriteMakers.has(maker.publicId);
   drawer.innerHTML = `
     <div class="maker-profile-card">
       <div class="maker-hero">
@@ -546,15 +583,34 @@ function renderMaker(index) {
         <h3>${publicMakerLabel(maker)} portfolio gallery</h3>
         <div class="portfolio-grid">${maker.portfolio.map((color) => `<div class="portfolio-tile" style="--tile:${color}"></div>`).join("")}</div>
       </div>
-      <button class="secondary-btn compact-quote-btn" type="button" data-open-modal="quoteRequest">Request quote from this Maker</button>
+      <button class="favorite-maker-btn ${isFavorite ? "active" : ""}" type="button" data-favorite-maker="${maker.publicId}" aria-pressed="${isFavorite}">
+        <span class="heart-icon" aria-hidden="true">♥</span>
+        <span>${isFavorite ? "Favorited maker" : "Favorite this maker"}</span>
+      </button>
     </div>
-    <button class="primary-btn maker-nearby-quote" type="button" data-open-modal="quoteRequest">Request Quote from all Maker near me</button>
+    <button class="primary-btn maker-nearby-quote" type="button" data-open-modal="quoteRequest">Start Your Maker Search</button>
   `;
 
   document.querySelectorAll(".pin").forEach((pin) => {
     pin.classList.toggle("active", Number(pin.dataset.maker) === selectedMaker);
   });
   bindModalButtons(drawer);
+  bindFavoriteButtons(drawer);
+}
+
+function bindFavoriteButtons(scope = document) {
+  scope.querySelectorAll("[data-favorite-maker]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const makerId = button.dataset.favoriteMaker;
+      if (favoriteMakers.has(makerId)) {
+        favoriteMakers.delete(makerId);
+      } else {
+        favoriteMakers.add(makerId);
+      }
+      localStorage.setItem("makerhatchFavoriteMakers", JSON.stringify([...favoriteMakers]));
+      renderMaker(selectedMaker);
+    });
+  });
 }
 
 function renderFeaturedMakers() {
@@ -714,6 +770,423 @@ function renderAdminDashboard() {
 
 window.renderAdminDashboard = renderAdminDashboard;
 
+function renderAccountProfile(user) {
+  const summary = document.querySelector("#accountSummary");
+  if (!summary || !user) {
+    return;
+  }
+
+  summary.hidden = false;
+  summary.innerHTML = `
+    <div class="account-card">
+      ${avatarMarkup(user, "user-avatar large")}
+      <div>
+        <div class="section-kicker">${user.role} account</div>
+        <h3>${user.display_name || "Your profile"}</h3>
+        <p>${user.email}${user.username ? ` · ${user.username}` : ""}</p>
+      </div>
+      <button class="secondary-btn" type="button" data-profile-edit="customer">Edit profile settings</button>
+    </div>
+  `;
+  bindModalButtons(summary);
+  bindProfileEditButtons(summary);
+}
+
+function setCustomerSignupMode(mode) {
+  const dialog = document.querySelector("#customerSignup");
+  const form = dialog?.querySelector("form");
+  if (!dialog || !form) {
+    return;
+  }
+
+  const isEdit = mode === "edit";
+  form.dataset.api = isEdit ? "backend/api/customer_profile_update.php" : "backend/api/customer_signup.php";
+  form.querySelector("h2").textContent = isEdit ? "Edit your profile." : "Create your free account.";
+  form.querySelector("[value='submit']").textContent = isEdit ? "Save profile" : "Create account";
+
+  const password = form.querySelector("[name='password']");
+  if (password) {
+    password.required = !isEdit;
+    password.placeholder = isEdit ? "Leave blank to keep current password" : "Create a password";
+    password.value = "";
+  }
+
+  if (!isEdit) {
+    form.reset();
+    form.querySelector("[name='form_started_at']").value = String(Date.now());
+    resetProfileCropPreview();
+    return;
+  }
+
+  const profile = currentUser?.profile || {};
+  form.querySelector("[name='full_name']").value = currentUser?.display_name || "";
+  form.querySelector("[name='username']").value = currentUser?.username || "";
+  form.querySelector("[name='email']").value = currentUser?.email || "";
+  form.querySelector("[name='business_phone']").value = profile.business_phone || "";
+  form.querySelector("[name='address']").value = profile.address || "";
+  form.querySelector("[name='city']").value = profile.city || "";
+  form.querySelector("[name='state']").value = profile.state || "";
+  form.querySelector("[name='zip']").value = profile.zip || "";
+  form.querySelector("[name='website_url']").value = "";
+  form.querySelector("[name='form_started_at']").value = String(Date.now());
+  const terms = form.querySelector(".terms-check input");
+  if (terms) {
+    terms.checked = true;
+  }
+  resetProfileCropPreview(currentUser);
+}
+
+function openCustomerProfileEditor() {
+  if (!currentUser) {
+    document.querySelector("#customerLogin")?.showModal();
+    return;
+  }
+
+  setCustomerSignupMode("edit");
+  document.querySelector("#customerSignup")?.showModal();
+}
+
+function bindProfileEditButtons(scope = document) {
+  scope.querySelectorAll("[data-profile-edit='customer']").forEach((button) => {
+    button.addEventListener("click", openCustomerProfileEditor);
+  });
+}
+
+function updateLoggedInUi(user) {
+  currentUser = user;
+  document.querySelectorAll(".login-btn").forEach((button) => {
+    button.textContent = "Your Profile";
+  });
+  document.querySelectorAll(".admin-only").forEach((button) => {
+    button.hidden = user.role !== "admin";
+  });
+
+  const adminSection = document.querySelector("#admin");
+  if (adminSection) {
+    adminSection.hidden = user.role !== "admin";
+  }
+
+  const pill = document.querySelector("#userPill");
+  const label = document.querySelector("#userLabel");
+  const avatar = document.querySelector("#userAvatar");
+  if (pill && label && avatar) {
+    pill.hidden = false;
+    label.textContent = user.display_name || user.email;
+    if (user.avatar_path) {
+      avatar.classList.add("has-image");
+      avatar.innerHTML = `<img src="${user.avatar_path}" alt="${user.display_name || "Profile picture"}">`;
+    } else {
+      avatar.classList.remove("has-image");
+      avatar.textContent = userInitial(user);
+    }
+  }
+
+  renderAccountProfile(user);
+}
+
+function clearLoggedInUi() {
+  currentUser = null;
+  document.querySelectorAll(".login-btn").forEach((button) => {
+    button.textContent = "Login";
+  });
+  document.querySelectorAll(".admin-only").forEach((button) => {
+    button.hidden = true;
+  });
+
+  const adminSection = document.querySelector("#admin");
+  if (adminSection) {
+    adminSection.hidden = true;
+  }
+
+  const pill = document.querySelector("#userPill");
+  const avatar = document.querySelector("#userAvatar");
+  const label = document.querySelector("#userLabel");
+  if (pill) {
+    pill.hidden = true;
+  }
+  if (avatar) {
+    avatar.classList.remove("has-image");
+    avatar.textContent = "U";
+  }
+  if (label) {
+    label.textContent = "Logged in";
+  }
+
+  const summary = document.querySelector("#accountSummary");
+  if (summary) {
+    summary.innerHTML = "";
+    summary.hidden = true;
+  }
+}
+
+function showProfilePage() {
+  if (!currentUser) {
+    return false;
+  }
+
+  renderAccountProfile(currentUser);
+  document.querySelector("#customer-profile")?.scrollIntoView({ behavior: "smooth" });
+  return true;
+}
+
+function applyProfileCropPreview() {
+  const image = document.querySelector("#profileCropImage");
+  const initial = document.querySelector("#profileCropInitial");
+  const xInput = document.querySelector("[name='avatar_crop_x']");
+  const yInput = document.querySelector("[name='avatar_crop_y']");
+  const zoomInput = document.querySelector("[name='avatar_crop_zoom']");
+
+  if (!image || !initial || !xInput || !yInput || !zoomInput) {
+    return;
+  }
+
+  xInput.value = String(profileCrop.x);
+  yInput.value = String(profileCrop.y);
+  zoomInput.value = String(profileCrop.zoom);
+
+  if (profileCrop.src) {
+    image.hidden = false;
+    image.src = profileCrop.src;
+    image.style.objectPosition = `${profileCrop.x}% ${profileCrop.y}%`;
+    image.style.transform = `scale(${profileCrop.zoom})`;
+    initial.hidden = true;
+  } else {
+    image.hidden = true;
+    image.removeAttribute("src");
+    initial.hidden = false;
+    initial.textContent = userInitial(currentUser);
+  }
+}
+
+function resetProfileCropPreview(user = null) {
+  profileCrop = {
+    x: 50,
+    y: 50,
+    zoom: 1,
+    src: user?.avatar_path || ""
+  };
+  applyProfileCropPreview();
+}
+
+function bindProfileCropTool() {
+  const input = document.querySelector("#customerSignup [name='profile_picture']");
+  const zoom = document.querySelector("#customerSignup [name='avatar_crop_zoom']");
+
+  input?.addEventListener("change", () => {
+    const file = input.files?.[0];
+    if (!file) {
+      resetProfileCropPreview(currentUser);
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.addEventListener("load", () => {
+      profileCrop = { x: 50, y: 50, zoom: Number(zoom?.value || 1), src: String(reader.result) };
+      applyProfileCropPreview();
+    });
+    reader.readAsDataURL(file);
+  });
+
+  zoom?.addEventListener("input", () => {
+    profileCrop.zoom = Number(zoom.value);
+    applyProfileCropPreview();
+  });
+
+  document.querySelectorAll("#customerSignup [data-crop-move]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const direction = button.dataset.cropMove;
+      if (direction === "up") profileCrop.y = Math.max(0, profileCrop.y - 5);
+      if (direction === "down") profileCrop.y = Math.min(100, profileCrop.y + 5);
+      if (direction === "left") profileCrop.x = Math.max(0, profileCrop.x - 5);
+      if (direction === "right") profileCrop.x = Math.min(100, profileCrop.x + 5);
+      applyProfileCropPreview();
+    });
+  });
+}
+
+function bindCookieBanner() {
+  const banner = document.querySelector("#cookieBanner");
+  if (!banner) {
+    return;
+  }
+
+  const getStoredChoice = () => {
+    try {
+      return window.localStorage?.getItem("makerhatchCookieChoice");
+    } catch (error) {
+      return null;
+    }
+  };
+
+  const setStoredChoice = (choice) => {
+    try {
+      window.localStorage?.setItem("makerhatchCookieChoice", choice);
+    } catch (error) {
+      document.cookie = `makerhatchCookieChoice=${encodeURIComponent(choice)}; max-age=31536000; path=/; SameSite=Lax`;
+    }
+  };
+
+  if (!getStoredChoice()) {
+    banner.hidden = false;
+    banner.style.removeProperty("display");
+  }
+
+  banner.querySelectorAll("[data-cookie-choice]").forEach((button) => {
+    button.addEventListener("click", (event) => {
+      event.preventDefault();
+      setStoredChoice(button.dataset.cookieChoice || "essential");
+      banner.hidden = true;
+      banner.style.display = "none";
+    });
+  });
+}
+
+async function appendCroppedProfilePicture(form, formData) {
+  if (form.closest("#customerSignup") === null) {
+    return;
+  }
+
+  const input = form.querySelector("[name='profile_picture']");
+  const file = input?.files?.[0];
+  const image = document.querySelector("#profileCropImage");
+  if (!file || !image || image.hidden || !image.naturalWidth || !image.naturalHeight) {
+    return;
+  }
+
+  const size = 512;
+  const canvas = document.createElement("canvas");
+  canvas.width = size;
+  canvas.height = size;
+  const context = canvas.getContext("2d");
+  if (!context) {
+    return;
+  }
+
+  const scale = Math.max(size / image.naturalWidth, size / image.naturalHeight) * profileCrop.zoom;
+  const drawWidth = image.naturalWidth * scale;
+  const drawHeight = image.naturalHeight * scale;
+  const offsetX = -(drawWidth - size) * (profileCrop.x / 100);
+  const offsetY = -(drawHeight - size) * (profileCrop.y / 100);
+
+  context.drawImage(image, offsetX, offsetY, drawWidth, drawHeight);
+
+  const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.9));
+  if (!blob) {
+    return;
+  }
+
+  formData.set("profile_picture", blob, "profile-picture.jpg");
+}
+
+function makerSlugFromUsername(value) {
+  return (value || "")
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 80);
+}
+
+function bindMakerUrlPreview() {
+  const form = document.querySelector("#makerSignup form");
+  const username = form?.querySelector("[name='username']");
+  const preview = form?.querySelector("[data-maker-url-preview]");
+  if (!form || !username || !preview) {
+    return;
+  }
+
+  const render = () => {
+    preview.textContent = `makerhatch/${makerSlugFromUsername(username.value) || "username"}`;
+  };
+
+  username.addEventListener("input", render);
+  render();
+}
+
+async function cropPortfolioFile(file) {
+  const imageUrl = URL.createObjectURL(file);
+  const image = new Image();
+  image.src = imageUrl;
+  await new Promise((resolve, reject) => {
+    image.onload = resolve;
+    image.onerror = reject;
+  });
+
+  const width = 720;
+  const height = 480;
+  const sourceRatio = image.naturalWidth / image.naturalHeight;
+  const targetRatio = width / height;
+  let sourceWidth = image.naturalWidth;
+  let sourceHeight = image.naturalHeight;
+  let sourceX = 0;
+  let sourceY = 0;
+
+  if (sourceRatio > targetRatio) {
+    sourceWidth = image.naturalHeight * targetRatio;
+    sourceX = (image.naturalWidth - sourceWidth) / 2;
+  } else {
+    sourceHeight = image.naturalWidth / targetRatio;
+    sourceY = (image.naturalHeight - sourceHeight) / 2;
+  }
+
+  const canvas = document.createElement("canvas");
+  canvas.width = width;
+  canvas.height = height;
+  const context = canvas.getContext("2d");
+  if (!context) {
+    URL.revokeObjectURL(imageUrl);
+    return null;
+  }
+
+  context.drawImage(image, sourceX, sourceY, sourceWidth, sourceHeight, 0, 0, width, height);
+  URL.revokeObjectURL(imageUrl);
+
+  return new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.88));
+}
+
+function bindPortfolioUploadPreview() {
+  const input = document.querySelector("#makerSignup [data-portfolio-upload]");
+  const preview = document.querySelector("#makerSignup [data-portfolio-preview]");
+  if (!input || !preview) {
+    return;
+  }
+
+  input.addEventListener("change", () => {
+    const files = Array.from(input.files || []).slice(0, 3);
+    preview.innerHTML = "";
+    files.forEach((file) => {
+      const image = document.createElement("img");
+      image.src = URL.createObjectURL(file);
+      image.alt = "Portfolio preview";
+      image.addEventListener("load", () => URL.revokeObjectURL(image.src), { once: true });
+      preview.appendChild(image);
+    });
+    if ((input.files?.length || 0) > 3) {
+      const note = document.createElement("p");
+      note.className = "fine-print";
+      note.textContent = "Only the first 3 photos will be uploaded.";
+      preview.appendChild(note);
+    }
+  });
+}
+
+async function appendCroppedPortfolioPhotos(form, formData) {
+  if (form.closest("#makerSignup") === null) {
+    return;
+  }
+
+  const input = form.querySelector("[data-portfolio-upload]");
+  const files = Array.from(input?.files || []).slice(0, 3);
+  formData.delete("portfolio_photos[]");
+
+  for (const [index, file] of files.entries()) {
+    const blob = await cropPortfolioFile(file);
+    if (blob) {
+      formData.append("portfolio_photos[]", blob, `portfolio-${index + 1}.jpg`);
+    }
+  }
+}
+
 function renderContent(key) {
   const item = content[key];
   document.querySelector("#contentPreview").innerHTML = `
@@ -730,6 +1203,12 @@ function renderContent(key) {
 function bindModalButtons(scope = document) {
   scope.querySelectorAll("[data-open-modal]").forEach((button) => {
     button.addEventListener("click", () => {
+      if (button.classList.contains("login-btn") && showProfilePage()) {
+        return;
+      }
+      if (button.dataset.openModal === "customerSignup") {
+        setCustomerSignupMode("create");
+      }
       const parentDialog = button.closest("dialog");
       if (parentDialog) {
         parentDialog.close();
@@ -737,9 +1216,6 @@ function bindModalButtons(scope = document) {
       const modal = document.querySelector(`#${button.dataset.openModal}`);
       if (button.dataset.openModal === "featuredAdmin") {
         renderFeaturedAdmin();
-      }
-      if (button.dataset.openModal === "adminDashboard") {
-        renderAdminDashboard();
       }
       if (modal && typeof modal.showModal === "function") {
         modal.showModal();
@@ -754,6 +1230,36 @@ function bindModalButtons(scope = document) {
   });
 }
 
+function bindLogout() {
+  document.querySelectorAll("[data-action='logout']").forEach((button) => {
+    button.addEventListener("click", async () => {
+      button.disabled = true;
+      try {
+        await fetch("backend/api/logout.php", {
+          method: "POST",
+          credentials: "same-origin"
+        });
+      } catch (error) {
+        // Static previews cannot call PHP; still clear the local UI state.
+      } finally {
+        clearLoggedInUi();
+        button.disabled = false;
+      }
+    });
+  });
+}
+
+function showAdminPage() {
+  const section = document.querySelector("#admin");
+  if (!section) {
+    return;
+  }
+
+  section.hidden = false;
+  renderAdminDashboard();
+  section.scrollIntoView({ behavior: "smooth" });
+}
+
 function bindApiForms() {
   document.querySelectorAll("input[name='form_started_at']").forEach((input) => {
     input.value = String(Date.now());
@@ -764,7 +1270,7 @@ function bindApiForms() {
       event.preventDefault();
 
       const status = form.querySelector(".form-status");
-      const submit = form.querySelector("[type='submit'], .primary-btn[value='submit']");
+      const submit = form.querySelector("[type='submit'], [value='submit']");
       if (status) {
         status.textContent = "Saving...";
         status.classList.remove("error");
@@ -774,9 +1280,13 @@ function bindApiForms() {
       }
 
       try {
+        const formData = new FormData(form);
+        await appendCroppedProfilePicture(form, formData);
+        await appendCroppedPortfolioPhotos(form, formData);
+
         const response = await fetch(form.dataset.api, {
           method: "POST",
-          body: new FormData(form),
+          body: formData,
           credentials: "same-origin"
         });
         const payload = await response.json();
@@ -786,16 +1296,17 @@ function bindApiForms() {
         }
 
         if (status) {
-          status.textContent = "Saved.";
+          const tokenNote = payload.debug_token ? ` Reset token: ${payload.debug_token}` : "";
+          const verificationNote = payload.debug_verification_token ? ` Verification token: ${payload.debug_verification_token}` : "";
+          status.textContent = `${payload.message || "Saved."}${tokenNote}${verificationNote}`;
         }
 
         if (payload.user) {
-          document.querySelectorAll(".login-btn").forEach((button) => {
-            button.textContent = "Your Profile";
-          });
-          document.querySelectorAll(".admin-only").forEach((button) => {
-            button.hidden = payload.user.role !== "admin";
-          });
+          updateLoggedInUi(payload.user);
+          loadSession();
+          if (!form.closest("#makerSignup")) {
+            form.closest("dialog")?.close();
+          }
         }
       } catch (error) {
         if (status) {
@@ -816,12 +1327,7 @@ async function loadSession() {
     const response = await fetch("backend/api/session.php", { credentials: "same-origin" });
     const payload = await response.json();
     if (response.ok && payload.user) {
-      document.querySelectorAll(".login-btn").forEach((button) => {
-        button.textContent = "Your Profile";
-      });
-      document.querySelectorAll(".admin-only").forEach((button) => {
-        button.hidden = payload.user.role !== "admin";
-      });
+      updateLoggedInUi(payload.user);
     }
   } catch (error) {
     // Static previews cannot read PHP sessions; the live PHP host will.
@@ -845,6 +1351,10 @@ document.querySelector("#categorySelect").addEventListener("change", (event) => 
 });
 
 document.querySelector("#rangeSelect").addEventListener("change", applySearch);
+
+document.querySelectorAll("[data-admin-link]").forEach((button) => {
+  button.addEventListener("click", showAdminPage);
+});
 
 document.querySelectorAll("[data-view]").forEach((button) => {
   button.addEventListener("click", () => {
@@ -876,6 +1386,12 @@ document.querySelectorAll(".modal").forEach((modal) => {
 });
 
 bindModalButtons();
+bindProfileEditButtons();
+bindProfileCropTool();
+bindMakerUrlPreview();
+bindPortfolioUploadPreview();
+bindCookieBanner();
+bindLogout();
 bindApiForms();
 loadSession();
 renderMaker(0);

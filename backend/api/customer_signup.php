@@ -74,7 +74,8 @@ try {
         'display_name' => $name,
     ]);
 
-    mh_json(['ok' => true, 'user' => mh_current_user()], 201);
+    $_SERVER['REQUEST_METHOD'] = 'GET';
+    require __DIR__ . '/session.php';
 } catch (PDOException $exception) {
     $pdo->rollBack();
     if ($exception->getCode() === '23000') {
